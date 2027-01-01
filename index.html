@@ -197,6 +197,107 @@
       transform: scale(0.96);
     }
 
+    .seal-btn.is-locked {
+      opacity: 0.48;
+      cursor: not-allowed;
+      filter: saturate(0.65);
+      box-shadow: 0 3px 10px rgba(63, 58, 56, 0.05), inset 0 0 0 2px rgba(255, 253, 249, 0.5);
+    }
+
+    .seal-btn.is-locked:hover {
+      background: var(--blush);
+    }
+
+    .seal-btn.is-just-unlocked {
+      animation: sealUnlockGlow 1.1s ease forwards;
+    }
+
+    @keyframes sealUnlockGlow {
+      0% { transform: scale(0.94); box-shadow: 0 0 0 0 rgba(242, 215, 217, 0.85); }
+      55% { transform: scale(1.06); box-shadow: 0 0 0 16px rgba(242, 215, 217, 0); }
+      100% { transform: scale(1); box-shadow: 0 6px 18px rgba(63, 58, 56, 0.09), inset 0 0 0 2px rgba(255, 253, 249, 0.65); }
+    }
+
+    /* Intro Song Gate Controls */
+    .intro-music-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 1.35rem;
+      text-align: center;
+    }
+
+    .intro-play-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.5rem 1.35rem;
+      border-radius: 99px;
+      border: 1.5px dashed rgba(63, 58, 56, 0.3);
+      background: var(--sage-soft);
+      color: var(--ink);
+      font-family: var(--font-hand);
+      font-size: 1.3rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-paper);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .intro-play-btn:hover {
+      background: var(--sage);
+      transform: translateY(-1px);
+    }
+
+    .intro-play-btn.is-playing {
+      background: var(--lavender-soft);
+      border-style: solid;
+    }
+
+    .intro-timer {
+      font-family: var(--font-hand);
+      font-size: 1.15rem;
+      color: var(--ink-soft);
+      margin: 0;
+      min-height: 1.4em;
+    }
+
+    /* Floating music toggle once unlocked */
+    .floating-music-btn {
+      position: fixed;
+      right: calc(1rem + env(safe-area-inset-right));
+      bottom: calc(1rem + env(safe-area-inset-bottom));
+      z-index: 90;
+      display: none;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 40px;
+      padding: 0.4rem 0.95rem;
+      border-radius: 99px;
+      border: 1.5px dashed rgba(63, 58, 56, 0.28);
+      background: rgba(255, 253, 249, 0.94);
+      color: var(--ink);
+      font-family: var(--font-hand);
+      font-size: 1.15rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-paper);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .floating-music-btn.is-visible {
+      display: inline-flex;
+    }
+
+    .floating-music-btn:hover {
+      background: var(--blush-soft);
+      transform: translateY(-1px);
+    }
+
     .seal-ring {
       position: absolute;
       inset: -8px;
@@ -1568,16 +1669,19 @@
         padding: calc(1.25rem + env(safe-area-inset-top)) calc(1rem + env(safe-area-inset-right)) calc(1.25rem + env(safe-area-inset-bottom)) calc(1rem + env(safe-area-inset-left));
       }
       .cover-note {
-        padding: 1.95rem 1.35rem 1.7rem;
-        margin-bottom: 1.75rem;
+        padding: 1.75rem 1.25rem 1.55rem;
+        margin-bottom: 1.2rem;
       }
       .cover-note p {
-        font-size: clamp(1.35rem, 5.2vw, 1.68rem);
+        font-size: clamp(1.28rem, 4.9vw, 1.62rem);
+      }
+      .intro-music-box {
+        margin-bottom: 1rem;
       }
       .seal-btn {
-        width: 106px;
-        height: 106px;
-        font-size: 1.25rem;
+        width: 102px;
+        height: 102px;
+        font-size: 1.2rem;
       }
       .scrapbook {
         padding: calc(2.25rem + env(safe-area-inset-top)) calc(1rem + env(safe-area-inset-right)) calc(3.5rem + env(safe-area-inset-bottom)) calc(1rem + env(safe-area-inset-left));
@@ -1773,6 +1877,17 @@
   <!-- Subtle drifting pastel bokeh / petal background -->
   <canvas id="petalCanvas" aria-hidden="true"></canvas>
 
+  <!--
+    INTRO SONG:
+    Place "intro.mp3" in the same folder as index.html (or swap the src filename below).
+  -->
+  <audio id="intro-song" preload="auto" src="intro.mp3"></audio>
+
+  <!-- Floating pause/play pill shown after entering the scrapbook -->
+  <button id="floatingMusicBtn" class="floating-music-btn" type="button" aria-label="Pause or play intro song">
+    ♫ pause song
+  </button>
+
   <!-- =======================================================================
        1. COVER / LOCK SCREEN
        ======================================================================= -->
@@ -1787,11 +1902,20 @@
       </p>
     </div>
 
+    <div class="intro-music-box">
+      <button id="introPlayBtn" class="intro-play-btn" type="button">
+        ♫ tap to play song
+      </button>
+      <p id="introMusicTimer" class="intro-timer">loading song...</p>
+    </div>
+
     <div class="cover-seal-wrap">
       <button
         id="holdSealBtn"
-        class="seal-btn"
+        class="seal-btn is-locked"
         type="button"
+        disabled
+        aria-disabled="true"
         aria-label="Hold for 1.5 seconds to open"
       >
         <svg class="seal-ring" viewBox="0 0 130 130" aria-hidden="true">
@@ -1800,7 +1924,7 @@
         </svg>
         <span>Hold to open</span>
       </button>
-      <p class="seal-hint">press &amp; hold for a moment</p>
+      <p id="sealHint" class="seal-hint">tap play above to listen first</p>
     </div>
   </section>
 
@@ -2571,32 +2695,143 @@
     ];
 
     // -------------------------------------------------------------------------
-    // 1. COVER / HOLD-TO-OPEN LOCK SCREEN (1.5 seconds)
+    // 1. COVER / INTRO SONG GATE (60s LOCK) + HOLD-TO-OPEN (1.5s)
     // -------------------------------------------------------------------------
     (function initCoverLock() {
       const cover = document.getElementById("coverScreen");
       const scrapbook = document.getElementById("scrapbookMain");
       const btn = document.getElementById("holdSealBtn");
       const ring = document.getElementById("sealRingProgress");
+      const sealHint = document.getElementById("sealHint");
 
+      const introAudio = document.getElementById("intro-song");
+      const introPlayBtn = document.getElementById("introPlayBtn");
+      const introTimer = document.getElementById("introMusicTimer");
+      const floatingMusicBtn = document.getElementById("floatingMusicBtn");
+
+      const UNLOCK_WAIT_SECONDS = 60;
       const HOLD_DURATION = 1500;
       const CIRCUMFERENCE = 2 * Math.PI * 60; // ~376.99
       ring.style.strokeDasharray = String(CIRCUMFERENCE);
       ring.style.strokeDashoffset = String(CIRCUMFERENCE);
 
+      let gateUnlocked = false;
       let holding = false;
       let startTime = 0;
       let rafId = null;
       let unlocked = false;
 
+      function fmtMMSS(sec) {
+        const s = Math.max(0, Math.ceil(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${m}:${r < 10 ? "0" : ""}${r}`;
+      }
+
+      function unlockHoldGate() {
+        if (gateUnlocked) return;
+        gateUnlocked = true;
+        btn.disabled = false;
+        btn.removeAttribute("aria-disabled");
+        btn.classList.remove("is-locked");
+        btn.classList.add("is-just-unlocked");
+        sealHint.textContent = "press & hold for a moment";
+      }
+
+      function updateMusicUI() {
+        const dur = introAudio.duration;
+        const hasDur = isFinite(dur) && dur > 0;
+        const cur = introAudio.currentTime || 0;
+
+        if (hasDur) {
+          const remaining = Math.max(0, dur - cur);
+          introTimer.textContent = `music ends in ${fmtMMSS(remaining)}`;
+        } else {
+          introTimer.textContent = "loading song...";
+        }
+
+        if (!gateUnlocked) {
+          const required = hasDur ? Math.min(UNLOCK_WAIT_SECONDS, dur) : UNLOCK_WAIT_SECONDS;
+          const leftToUnlock = Math.max(0, required - cur);
+          if (leftToUnlock <= 0) {
+            unlockHoldGate();
+          } else if (!introAudio.paused) {
+            sealHint.textContent = `listen for ${fmtMMSS(leftToUnlock)} more to unlock...`;
+          }
+        }
+      }
+
+      function syncPlayButtons() {
+        if (introAudio.paused) {
+          introPlayBtn.textContent = introAudio.currentTime > 0 ? "♫ resume song" : "♫ tap to play song";
+          introPlayBtn.classList.remove("is-playing");
+          floatingMusicBtn.textContent = "♫ play song";
+        } else {
+          introPlayBtn.textContent = "❚❚ playing";
+          introPlayBtn.classList.add("is-playing");
+          floatingMusicBtn.textContent = "♫ pause song";
+        }
+      }
+
+      function toggleIntroSong() {
+        if (introAudio.paused) {
+          introAudio.play().then(() => {
+            syncPlayButtons();
+            updateMusicUI();
+          }).catch(() => {
+            // Browser blocked or file missing
+          });
+        } else {
+          introAudio.pause();
+          syncPlayButtons();
+        }
+      }
+
+      introPlayBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleIntroSong();
+      });
+
+      floatingMusicBtn.addEventListener("click", toggleIntroSong);
+
+      // Gentle first-tap fallback on cover screen (ignoring locked hold button)
+      cover.addEventListener("click", (e) => {
+        if (introAudio.paused && introAudio.currentTime === 0 && !e.target.closest("#holdSealBtn")) {
+          toggleIntroSong();
+        }
+      });
+
+      introAudio.addEventListener("loadedmetadata", updateMusicUI);
+      introAudio.addEventListener("durationchange", updateMusicUI);
+      introAudio.addEventListener("timeupdate", updateMusicUI);
+      introAudio.addEventListener("play", syncPlayButtons);
+      introAudio.addEventListener("pause", syncPlayButtons);
+      introAudio.addEventListener("ended", () => {
+        syncPlayButtons();
+        updateMusicUI();
+        unlockHoldGate();
+      });
+      introAudio.addEventListener("error", () => {
+        introTimer.textContent = "song unavailable";
+        unlockHoldGate();
+      });
+
+      // Fallback interval so countdown stays crisp on mobile browsers
+      setInterval(() => {
+        if (!introAudio.paused) updateMusicUI();
+      }, 500);
+
       function unlock() {
-        if (unlocked) return;
+        if (unlocked || !gateUnlocked) return;
         unlocked = true;
         cancelAnimationFrame(rafId);
         ring.style.strokeDashoffset = "0";
         cover.classList.add("is-unlocked");
         document.body.classList.remove("locked");
         scrapbook.classList.add("is-visible");
+        if (!introAudio.paused || introAudio.currentTime > 0) {
+          floatingMusicBtn.classList.add("is-visible");
+        }
       }
 
       function tick(now) {
@@ -2612,7 +2847,7 @@
       }
 
       function startHold(e) {
-        if (unlocked) return;
+        if (unlocked || !gateUnlocked) return;
         if (e.type === "keydown" && e.key !== " " && e.key !== "Enter") return;
         if (e.type === "keydown") e.preventDefault();
         if (holding) return;
@@ -2687,6 +2922,10 @@
       }
 
       function pauseOtherPlayers(currentAudio) {
+        const introSong = document.getElementById("intro-song");
+        if (introSong && introSong !== currentAudio && !introSong.paused) {
+          introSong.pause();
+        }
         allAudioPlayers.forEach(({ audio, playBtn }) => {
           if (audio !== currentAudio && !audio.paused) {
             audio.pause();
