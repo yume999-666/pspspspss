@@ -266,6 +266,15 @@
       min-height: 1.4em;
     }
 
+    .intro-caption {
+      max-width: 460px;
+      font-family: var(--font-hand);
+      font-size: clamp(1.12rem, 3.4vw, 1.28rem);
+      line-height: 1.35;
+      color: var(--ink-soft);
+      margin: 0.15rem 0 0;
+    }
+
     /* Floating music toggle once unlocked */
     .floating-music-btn {
       position: fixed;
@@ -1851,26 +1860,26 @@
     =========================================================================
     CUTE CAT STICKERS FOLDER ("cats/") — 20 SLOTS
     Drop your cat PNGs into a "cats/" folder next to index.html:
-      1.  cats/cat1.jpg   -> Cover note (top-left)
-      2.  cats/cat2.jpg   -> Cover note (bottom-right)
-      3.  cats/cat3.jpg   -> Sticky Note 1 (top-right edge)
-      4.  cats/cat4.jpg   -> Sticky Note 3 (bottom-right corner)
-      5.  cats/cat5.jpg   -> Essay outer margin (upper-left, >950px)
-      6.  cats/cat6.jpg   -> Essay outer margin (upper-right, >950px)
-      7.  cats/cat7.jpg   -> Essay outer margin (lower-left, >950px)
-      8.  cats/cat8.jpg   -> Essay outer margin (lower-right, >950px)
-      9.  cats/cat9.jpg   -> Polaroid clothesline (left end)
-      10. cats/cat10.jpg  -> Last Polaroid (bottom-right corner)
-      11. cats/cat11.jpg  -> "My favourite ss" card (top-right corner)
-      12. cats/cat12.jpg  -> "My favourite ss" card (beside title)
-      13. cats/cat13.jpg  -> "A wish you asked me to do" (bottom-left)
-      14. cats/cat14.jpg  -> "Two songs" Song 1 (top)
-      15. cats/cat15.jpg  -> "Two songs" Song 2 (bottom-right)
-      16. cats/cat16.jpg  -> Reels section (behind top-left note)
-      17. cats/cat17.jpg  -> Reels section (beside bottom-right note)
-      18. cats/cat18.jpg  -> Peace-offering coupons (next to ticket row)
-      19. cats/cat19.jpg  -> Postcard reply box (top-left corner)
-      20. cats/cat20.jpg  -> Beside "Send to Kamal on WhatsApp" button
+      1.  cats/cat1.png   -> Cover note (top-left)
+      2.  cats/cat2.png   -> Cover note (bottom-right)
+      3.  cats/cat3.png   -> Sticky Note 1 (top-right edge)
+      4.  cats/cat4.png   -> Sticky Note 3 (bottom-right corner)
+      5.  cats/cat5.png   -> Essay outer margin (upper-left, >950px)
+      6.  cats/cat6.png   -> Essay outer margin (upper-right, >950px)
+      7.  cats/cat7.png   -> Essay outer margin (lower-left, >950px)
+      8.  cats/cat8.png   -> Essay outer margin (lower-right, >950px)
+      9.  cats/cat9.png   -> Polaroid clothesline (left end)
+      10. cats/cat10.png  -> Last Polaroid (bottom-right corner)
+      11. cats/cat11.png  -> "My favourite ss" card (top-right corner)
+      12. cats/cat12.png  -> "My favourite ss" card (beside title)
+      13. cats/cat13.png  -> "A wish you asked me to do" (bottom-left)
+      14. cats/cat14.png  -> "Two songs" Song 1 (top)
+      15. cats/cat15.png  -> "Two songs" Song 2 (bottom-right)
+      16. cats/cat16.png  -> Reels section (behind top-left note)
+      17. cats/cat17.png  -> Reels section (beside bottom-right note)
+      18. cats/cat18.png  -> Peace-offering coupons (next to ticket row)
+      19. cats/cat19.png  -> Postcard reply box (top-left corner)
+      20. cats/cat20.png  -> Beside "Send to Kamal on WhatsApp" button
     =========================================================================
   -->
 
@@ -1894,8 +1903,8 @@
   <section id="coverScreen" class="cover-screen" aria-label="Cover note">
     <div class="cover-note">
       <div class="tape tape-top-center" aria-hidden="true"></div>
-      <img src="cats/cat1.jpg" alt="" class="cat-sticker cat-1" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
-      <img src="cats/cat2.jpg" alt="" class="cat-sticker cat-2" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+      <img src="cats/cat1.png" alt="" class="cat-sticker cat-1" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+      <img src="cats/cat2.png" alt="" class="cat-sticker cat-2" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
       <p>
         My chubbieee — before this year ends, I made something for you with my own hands!!
         please pretend this is 11:50PM 2026 December 31 when you see this. cause, i didnt finished this on time 😭
@@ -1906,6 +1915,9 @@
       <button id="introPlayBtn" class="intro-play-btn" type="button">
         ♫ tap to play song
       </button>
+      <p class="intro-caption">
+        you drew krishna on your art account right, so ig this music will cool down your anger on me, i hope it will! cause its a nicee sweetest songg
+      </p>
       <p id="introMusicTimer" class="intro-timer">loading song...</p>
     </div>
 
@@ -1943,7 +1955,7 @@
       <div class="sticky-grid">
         <button class="sticky-card" type="button" data-color="blush" aria-expanded="false">
           <div class="tape tape-top-center" aria-hidden="true"></div>
-          <img src="cats/cat3.jpg" alt="" class="cat-sticker cat-3" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+          <img src="cats/cat3.png" alt="" class="cat-sticker cat-3" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
           <div class="sticky-inner">
             <div class="sticky-face sticky-front">
               <h3>What I finally understood</h3>
@@ -1978,7 +1990,7 @@
 
         <button class="sticky-card" type="button" data-color="lavender" aria-expanded="false">
           <div class="tape tape-top-center" aria-hidden="true"></div>
-          <img src="cats/cat4.jpg" alt="" class="cat-sticker cat-4" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+          <img src="cats/cat4.png" alt="" class="cat-sticker cat-4" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
           <div class="sticky-inner">
             <div class="sticky-face sticky-front">
               <h3>Why I made this</h3>
@@ -2004,10 +2016,10 @@
       </header>
 
       <div class="essay-stage">
-        <img src="cats/cat5.jpg" alt="" class="cat-sticker cat-margin cat-5" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
-        <img src="cats/cat6.jpg" alt="" class="cat-sticker cat-margin cat-6" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
-        <img src="cats/cat7.jpg" alt="" class="cat-sticker cat-margin cat-7" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
-        <img src="cats/cat8.jpg" alt="" class="cat-sticker cat-margin cat-8" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+        <img src="cats/cat5.png" alt="" class="cat-sticker cat-margin cat-5" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+        <img src="cats/cat6.png" alt="" class="cat-sticker cat-margin cat-6" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+        <img src="cats/cat7.png" alt="" class="cat-sticker cat-margin cat-7" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+        <img src="cats/cat8.png" alt="" class="cat-sticker cat-margin cat-8" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
         <article id="essaySheet" class="essay-sheet">
         <!-- Reading progress bar along top edge of sheet -->
         <div class="essay-progress-track" aria-hidden="true">
@@ -2197,7 +2209,7 @@
       -->
       <div class="polaroid-string-wrap">
         <div class="polaroid-string" aria-hidden="true"></div>
-        <img src="cats/cat9.jpg" alt="" class="cat-sticker cat-9" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+        <img src="cats/cat9.png" alt="" class="cat-sticker cat-9" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
         <div class="polaroid-grid">
           <div class="polaroid" role="button" tabindex="0" data-src="photo1.jpg">
             <div class="tape tape-top-center" aria-hidden="true"></div>
@@ -2231,7 +2243,7 @@
 
           <div class="polaroid" role="button" tabindex="0" data-src="photo4.jpg">
             <div class="tape tape-top-center" aria-hidden="true"></div>
-            <img src="cats/cat10.jpg" alt="" class="cat-sticker cat-10" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+            <img src="cats/cat10.png" alt="" class="cat-sticker cat-10" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
             <div class="polaroid-photo-wrap">
               <img src="photo4.jpg" alt="Memory 4" onerror="this.parentElement.classList.add('is-missing')" />
               <div class="polaroid-placeholder">place photo4.jpg here</div>
@@ -2257,7 +2269,7 @@
       <div class="wish-polaroid-wrap">
         <div class="polaroid wish-polaroid" role="button" tabindex="0" data-src="wish-photo.jpg">
           <div class="tape tape-top-center" aria-hidden="true"></div>
-          <img src="cats/cat13.jpg" alt="" class="cat-sticker cat-13" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+          <img src="cats/cat13.png" alt="" class="cat-sticker cat-13" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
           <div class="polaroid-photo-wrap">
             <img src="wish-photo.jpg" alt="A wish you asked me to do" onerror="this.parentElement.classList.add('is-missing')" />
             <div class="polaroid-placeholder">place wish-photo.jpg here</div>
@@ -2283,7 +2295,7 @@
       <div class="songs-grid">
         <div class="song-card" data-audio-player>
           <div class="tape tape-top-left" aria-hidden="true"></div>
-          <img src="cats/cat14.jpg" alt="" class="cat-sticker cat-14" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+          <img src="cats/cat14.png" alt="" class="cat-sticker cat-14" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
           <div>
             <h3 class="song-card-title">Song 1 — [Snow-man]</h3>
             <p class="song-card-note">Recorded this quietly in my room, with imperfections and all.</p>
@@ -2307,7 +2319,7 @@
 
         <div class="song-card" data-audio-player>
           <div class="tape tape-top-right" aria-hidden="true"></div>
-          <img src="cats/cat15.jpg" alt="" class="cat-sticker cat-15" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+          <img src="cats/cat15.png" alt="" class="cat-sticker cat-15" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
           <div>
             <h3 class="song-card-title">Song 2 — [Your eyes]</h3>
             <p class="song-card-note">This is the only Hindi song i know, not entirely hindi butt whateverr this is easy for me to sing.</p>
@@ -2333,7 +2345,7 @@
           <div class="tape tape-top-center" aria-hidden="true"></div>
           <div>
             <h3 class="song-card-title">Song 3 — [Blue]</h3>
-            <p class="song-card-note">One more song I sang for you — add your note here.</p>
+            <p class="song-card-note">One more song I sang Blue by young kai.</p>
           </div>
           <div class="song-player-row">
             <button class="voice-play-btn" type="button" aria-label="Play Song 3">▶</button>
@@ -2359,10 +2371,10 @@
       <div class="ss-folder-wrap">
         <button id="openSsArchiveBtn" class="ss-folder-card" type="button">
           <div class="tape tape-top-center" aria-hidden="true"></div>
-          <img src="cats/cat11.jpg" alt="" class="cat-sticker cat-11" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+          <img src="cats/cat11.png" alt="" class="cat-sticker cat-11" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
           <h2 id="ssHeading" class="ss-folder-title">
             My favourite ss
-            <img src="cats/cat12.jpg" alt="" class="cat-sticker cat-12" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+            <img src="cats/cat12.png" alt="" class="cat-sticker cat-12" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
           </h2>
           <p class="ss-folder-sub">(yes, I kept a lot of them — click to open)</p>
         </button>
@@ -2417,8 +2429,8 @@
       </header>
 
       <div class="reels-grid" style="position: relative;">
-        <img src="cats/cat16.jpg" alt="" class="cat-sticker cat-16" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
-        <img src="cats/cat17.jpg" alt="" class="cat-sticker cat-17" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+        <img src="cats/cat16.png" alt="" class="cat-sticker cat-16" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+        <img src="cats/cat17.png" alt="" class="cat-sticker cat-17" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
 
         <div class="reel-card">
           <span class="pushpin" aria-hidden="true"></span>
@@ -2542,7 +2554,7 @@
       </header>
 
       <div class="coupons-grid" style="position: relative;">
-        <img src="cats/cat18.jpg" alt="" class="cat-sticker cat-18" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+        <img src="cats/cat18.png" alt="" class="cat-sticker cat-18" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
         <button
           class="coupon"
           type="button"
@@ -2594,7 +2606,7 @@
     <section class="section" aria-labelledby="replyHeading">
       <div class="postcard">
         <div class="tape tape-top-left" aria-hidden="true"></div>
-        <img src="cats/cat19.jpg" alt="" class="cat-sticker cat-19" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+        <img src="cats/cat19.png" alt="" class="cat-sticker cat-19" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
         <div class="postcard-stamp" aria-hidden="true">for<br />chubbie</div>
 
         <h2 id="replyHeading">No rush to fix everything right now.</h2>
@@ -2624,7 +2636,7 @@
         <div class="postcard-footer">
           <span id="couponSummaryHint" class="coupon-summary-hint"></span>
           <div class="whatsapp-wrap">
-            <img src="cats/cat20.jpg" alt="" class="cat-sticker cat-20" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+            <img src="cats/cat20.png" alt="" class="cat-sticker cat-20" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
             <button id="whatsappSendBtn" class="whatsapp-btn" type="button">
               Send to Kamal on WhatsApp
             </button>
@@ -2679,8 +2691,8 @@
 
     // =========================================================================
     // CUSTOMIZE "MY FAVOURITE SS" SCREENSHOTS HERE
-    // Option A: Numbered files in a folder (e.g. Screenshots/ss (1).jpg ... ss (200).jpg)
-    //           Automatically tries .jpg, .JPG, .jpg, .jpg if an extension differs,
+    // Option A: Numbered files in a folder (e.g. screenshots/ss (1).jpg ... ss (200).jpg)
+    //           Automatically tries .jpg, .JPG, .png, .jpeg if an extension differs,
     //           and hides any missing numbers cleanly.
     // Option B: If you prefer a custom list of filenames, add them inside CUSTOM_SCREENSHOTS
     //           (when CUSTOM_SCREENSHOTS is non-empty, it overrides TOTAL_SCREENSHOTS).
@@ -2688,10 +2700,10 @@
     const TOTAL_SCREENSHOTS = 200;
     const SCREENSHOT_FOLDER = "screenshots";
     const SCREENSHOT_PREFIX = "ss (";
-    const SCREENSHOT_EXTENSIONS = [".jpg", ".JPG", ".jpg", ".jpg", ".jpg", ".jpg"];
+    const SCREENSHOT_EXTENSIONS = [".jpg", ".JPG", ".png", ".jpeg", ".PNG", ".JPEG"];
     const UPPERCASE_JPG_NUMBERS = new Set([49, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100]);
     const CUSTOM_SCREENSHOTS = [
-      // Example: "Screenshots/first-chat.jpg", "Screenshots/funny.jpg"
+      // Example: "screenshots/first-chat.jpg", "screenshots/funny.png"
     ];
 
     // -------------------------------------------------------------------------
