@@ -1,0 +1,3083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>For My Chubblegum</title>
+
+  <!-- Google Fonts: Caveat (handwritten) & Lora (warm serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --paper: #FAF6F0;
+      --paper-card: #FFFDF9;
+      --blush: #F2D7D9;
+      --blush-soft: #F9ECED;
+      --sage: #D6E4D9;
+      --sage-soft: #ECF3EE;
+      --lavender: #E2DCEB;
+      --lavender-soft: #F1EEF6;
+      --ink: #3F3A38;
+      --ink-soft: #6D6561;
+      --ink-faint: #9E948E;
+      --tape: rgba(243, 232, 208, 0.72);
+      --tape-edge: rgba(218, 202, 172, 0.45);
+      --shadow-paper: 0 6px 20px rgba(63, 58, 56, 0.06), 0 1px 4px rgba(63, 58, 56, 0.04);
+      --shadow-lift: 0 12px 28px rgba(63, 58, 56, 0.1), 0 3px 8px rgba(63, 58, 56, 0.05);
+      --font-hand: 'Caveat', cursive;
+      --font-serif: 'Lora', Georgia, serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--paper);
+      /* Subtle handmade dot-grid + warm paper feel */
+      background-image:
+        radial-gradient(rgba(63, 58, 56, 0.085) 1px, transparent 1px),
+        radial-gradient(rgba(242, 215, 217, 0.16) 1.5px, transparent 1.5px);
+      background-size: 24px 24px, 53px 53px;
+      background-position: 0 0, 12px 14px;
+      color: var(--ink);
+      font-family: var(--font-serif);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body.locked {
+      overflow: hidden;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    /* Subtle drifting pastel bokeh / petal canvas */
+    #petalCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* =========================================================================
+       1. COVER / LOCK SCREEN
+       ========================================================================= */
+    .cover-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(rgba(63, 58, 56, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+      transition: opacity 0.9s ease, visibility 0.9s ease, transform 0.9s ease;
+    }
+
+    .cover-screen.is-unlocked {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.02);
+      pointer-events: none;
+    }
+
+    .cover-note {
+      position: relative;
+      max-width: 520px;
+      width: 100%;
+      background: var(--paper-card);
+      border: 1.5px dashed rgba(63, 58, 56, 0.22);
+      border-radius: 4px;
+      padding: 2.6rem 2.2rem 2.3rem;
+      box-shadow: var(--shadow-paper);
+      transform: rotate(-1deg);
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Masking tape on cover note */
+    .tape {
+      position: absolute;
+      width: 88px;
+      height: 26px;
+      background: var(--tape);
+      border-left: 1px dotted var(--tape-edge);
+      border-right: 1px dotted var(--tape-edge);
+      box-shadow: 0 1px 3px rgba(63, 58, 56, 0.08);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .tape-top-center {
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+    }
+
+    .tape-top-left {
+      top: -10px;
+      left: -18px;
+      width: 72px;
+      transform: rotate(-32deg);
+    }
+
+    .tape-top-right {
+      top: -10px;
+      right: -18px;
+      width: 72px;
+      transform: rotate(28deg);
+    }
+
+    .cover-note p {
+      margin: 0;
+      font-family: var(--font-hand);
+      font-size: clamp(1.55rem, 3.2vw, 1.95rem);
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .cover-seal-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .seal-btn {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      border: none;
+      background: var(--blush);
+      color: var(--ink);
+      font-family: var(--font-hand);
+      font-size: 1.35rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.75rem;
+      box-shadow: 0 6px 18px rgba(63, 58, 56, 0.09), inset 0 0 0 2px rgba(255, 253, 249, 0.65);
+      transition: transform 0.2s ease, background-color 0.25s ease;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+    }
+
+    .seal-btn:hover {
+      background: #EED0D3;
+    }
+
+    .seal-btn.is-holding {
+      transform: scale(0.96);
+    }
+
+    .seal-ring {
+      position: absolute;
+      inset: -8px;
+      width: calc(100% + 16px);
+      height: calc(100% + 16px);
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+
+    .seal-ring-bg {
+      fill: none;
+      stroke: rgba(63, 58, 56, 0.1);
+      stroke-width: 3.5;
+    }
+
+    .seal-ring-progress {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      stroke-dasharray: 377;
+      stroke-dashoffset: 377;
+    }
+
+    .seal-hint {
+      font-family: var(--font-hand);
+      font-size: 1.15rem;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    /* =========================================================================
+       MAIN SCRAPBOOK CONTAINER
+       ========================================================================= */
+    .scrapbook {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 5rem;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.9s ease 0.2s, transform 0.9s ease 0.2s;
+    }
+
+    .scrapbook.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section {
+      margin-bottom: 4.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+
+    .section-title {
+      font-family: var(--font-hand);
+      font-size: clamp(2rem, 4vw, 2.6rem);
+      font-weight: 700;
+      margin: 0 0 0.3rem;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+
+    .section-sub {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    /* =========================================================================
+       2. THREE STICKY NOTES — "Before anything else"
+       ========================================================================= */
+    .sticky-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+      align-items: stretch;
+    }
+
+    .sticky-card {
+      position: relative;
+      perspective: 1000px;
+      min-height: 235px;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: 0;
+      text-align: left;
+      font-family: inherit;
+    }
+
+    .sticky-card:nth-child(1) { transform: rotate(-1.4deg); }
+    .sticky-card:nth-child(2) { transform: rotate(1.1deg); }
+    .sticky-card:nth-child(3) { transform: rotate(-0.8deg); }
+
+    .sticky-card:hover {
+      z-index: 3;
+    }
+
+    .sticky-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 235px;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .sticky-card.is-flipped .sticky-inner {
+      transform: rotateY(180deg);
+    }
+
+    .sticky-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 3px;
+      padding: 2rem 1.4rem 1.4rem;
+      box-shadow: var(--shadow-paper);
+      border: 1px dashed rgba(63, 58, 56, 0.2);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .sticky-card[data-color="blush"] .sticky-face { background: var(--blush); }
+    .sticky-card[data-color="sage"] .sticky-face { background: var(--sage); }
+    .sticky-card[data-color="lavender"] .sticky-face { background: var(--lavender); }
+
+    .sticky-front h3 {
+      font-family: var(--font-hand);
+      font-size: 1.7rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 0.75rem;
+      color: var(--ink);
+    }
+
+    .sticky-tap-hint {
+      font-family: var(--font-hand);
+      font-size: 1.1rem;
+      color: var(--ink-soft);
+      border-bottom: 1px dashed rgba(63, 58, 56, 0.3);
+      padding-bottom: 1px;
+    }
+
+    .sticky-back {
+      transform: rotateY(180deg);
+      justify-content: space-between;
+      padding: 1.75rem 1.35rem 1.2rem;
+    }
+
+    .sticky-back p {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    .sticky-back-label {
+      font-family: var(--font-hand);
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      margin-top: 0.75rem;
+    }
+
+    /* =========================================================================
+       3. THE BIG ESSAY — "Everything I needed to say"
+       ========================================================================= */
+    .essay-sheet {
+      position: relative;
+      max-width: 720px;
+      margin: 0 auto;
+      background-color: var(--paper-card);
+      /* Subtle lined notebook paper */
+      background-image:
+        linear-gradient(90deg, transparent 48px, rgba(242, 215, 217, 0.75) 48px, rgba(242, 215, 217, 0.75) 50px, transparent 50px),
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 31px,
+          rgba(63, 58, 56, 0.065) 31px,
+          rgba(63, 58, 56, 0.065) 32px
+        );
+      border: 1px solid rgba(63, 58, 56, 0.12);
+      border-radius: 4px;
+      box-shadow: var(--shadow-paper);
+      padding: 0 2.6rem 3.2rem 4.2rem;
+      overflow: hidden;
+    }
+
+    /* Subtle reading progress bar along the top edge of the sheet */
+    .essay-progress-track {
+      position: sticky;
+      top: 0;
+      margin: 0 -2.6rem 2.2rem -4.2rem;
+      height: 5px;
+      background: rgba(63, 58, 56, 0.06);
+      z-index: 10;
+    }
+
+    .essay-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blush), var(--lavender), var(--sage));
+      transition: width 0.1s linear;
+    }
+
+    /* Minimal Pastel Voice Note Player */
+    .voice-note-box {
+      position: relative;
+      background: var(--lavender-soft);
+      border: 1.5px dashed rgba(63, 58, 56, 0.22);
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 2.2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transform: rotate(-0.4deg);
+    }
+
+    .voice-play-btn {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(63, 58, 56, 0.25);
+      background: var(--paper-card);
+      color: var(--ink);
+      font-family: var(--font-hand);
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .voice-play-btn:hover {
+      background: var(--blush-soft);
+      transform: scale(1.04);
+    }
+
+    .voice-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .voice-title {
+      font-family: var(--font-hand);
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 0 0 0.35rem;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .voice-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .voice-seek {
+      flex: 1;
+      height: 6px;
+      background: rgba(63, 58, 56, 0.12);
+      border-radius: 99px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .voice-seek-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ink-soft);
+      border-radius: 99px;
+    }
+
+    .voice-time {
+      font-family: var(--font-hand);
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+
+    .voice-fallback {
+      display: none;
+      font-size: 0.82rem;
+      font-style: italic;
+      color: var(--ink-soft);
+      margin: 0.3rem 0 0;
+    }
+
+    .voice-fallback.is-visible {
+      display: block;
+    }
+
+    /* Essay Typography */
+    .essay-body {
+      font-size: 1.04rem;
+      line-height: 1.85;
+      color: var(--ink);
+    }
+
+    .essay-body p {
+      margin: 0 0 1.45rem;
+    }
+
+    .essay-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Softly highlighted pull-quotes */
+    .pull-quote-block {
+      margin: 1.9rem 0;
+      padding: 0.9rem 1.35rem;
+      background: var(--blush-soft);
+      border-left: 3px dashed rgba(63, 58, 56, 0.35);
+      border-radius: 0 6px 6px 0;
+      font-size: 1.2rem;
+      line-height: 1.7;
+      font-style: italic;
+      color: var(--ink);
+    }
+
+    .pull-highlight {
+      font-size: 1.15em;
+      font-weight: 500;
+      padding: 0.08em 0.28em;
+      border-radius: 3px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .pull-highlight--blush {
+      background: linear-gradient(180deg, transparent 38%, rgba(242, 215, 217, 0.78) 38%);
+    }
+
+    .pull-highlight--sage {
+      background: linear-gradient(180deg, transparent 38%, rgba(214, 228, 217, 0.82) 38%);
+    }
+
+    .pull-highlight--lavender {
+      background: linear-gradient(180deg, transparent 38%, rgba(226, 220, 235, 0.88) 38%);
+    }
+
+    .essay-signoff {
+      font-family: var(--font-hand);
+      font-size: 1.65rem;
+      font-weight: 600;
+      margin-top: 1.8rem !important;
+      color: var(--ink);
+    }
+
+    /* =========================================================================
+       4. POLAROID STRIP — Good Memories
+       ========================================================================= */
+    .polaroid-string-wrap {
+      position: relative;
+      padding-top: 1.5rem;
+    }
+
+    /* Subtle dashed string across the top */
+    .polaroid-string {
+      position: absolute;
+      top: 1.35rem;
+      left: 2%;
+      right: 2%;
+      height: 0;
+      border-top: 2px dashed rgba(63, 58, 56, 0.22);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .polaroid-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.35rem;
+    }
+
+    .polaroid {
+      position: relative;
+      background: #FFFDF9;
+      padding: 0.75rem 0.75rem 1.35rem;
+      border: 1px solid rgba(63, 58, 56, 0.1);
+      border-radius: 2px;
+      box-shadow: var(--shadow-paper);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .polaroid:nth-child(1) { transform: rotate(-1.6deg); }
+    .polaroid:nth-child(2) { transform: rotate(1.3deg); }
+    .polaroid:nth-child(3) { transform: rotate(-1.1deg); }
+    .polaroid:nth-child(4) { transform: rotate(1.5deg); }
+
+    .polaroid:hover {
+      transform: rotate(0deg) translateY(-4px) scale(1.02);
+      box-shadow: var(--shadow-lift);
+      z-index: 4;
+    }
+
+    .polaroid-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: var(--blush-soft);
+      overflow: hidden;
+      border: 1px solid rgba(63, 58, 56, 0.08);
+    }
+
+    .polaroid-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid-placeholder {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem;
+      text-align: center;
+      font-family: var(--font-hand);
+      font-size: 1.15rem;
+      color: var(--ink-soft);
+      background: linear-gradient(135deg, var(--blush-soft), var(--lavender-soft));
+    }
+
+    .polaroid-photo-wrap.is-missing img {
+      display: none;
+    }
+
+    .polaroid-photo-wrap.is-missing .polaroid-placeholder {
+      display: flex;
+    }
+
+    .polaroid-caption {
+      font-family: var(--font-hand);
+      font-size: 1.25rem;
+      text-align: center;
+      margin: 0.75rem 0 0;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(63, 58, 56, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-card {
+      position: relative;
+      background: var(--paper-card);
+      padding: 1.1rem 1.1rem 1.8rem;
+      max-width: 520px;
+      width: 100%;
+      border-radius: 3px;
+      box-shadow: var(--shadow-lift);
+      transform: scale(0.95);
+      transition: transform 0.25s ease;
+    }
+
+    .lightbox.is-open .lightbox-card {
+      transform: scale(1);
+    }
+
+    .lightbox-img-wrap {
+      width: 100%;
+      max-height: 65vh;
+      overflow: hidden;
+      background: var(--blush-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-img-wrap img {
+      width: 100%;
+      max-height: 65vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lightbox-caption {
+      font-family: var(--font-hand);
+      font-size: 1.6rem;
+      text-align: center;
+      margin: 1rem 0 0;
+      color: var(--ink);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(63, 58, 56, 0.2);
+      background: var(--paper-card);
+      color: var(--ink);
+      font-family: var(--font-hand);
+      font-size: 1.3rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-paper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =========================================================================
+       4A. "MY FAVOURITE SS" — FOLDER CARD & GALLERY MODAL + CAT STICKERS
+       ========================================================================= */
+    .ss-folder-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 0.5rem 0;
+    }
+
+    .ss-folder-card {
+      position: relative;
+      max-width: 470px;
+      width: 100%;
+      background: var(--lavender-soft);
+      border: 1.5px dashed rgba(63, 58, 56, 0.28);
+      border-radius: 6px;
+      padding: 2.2rem 2rem 1.85rem;
+      box-shadow: var(--shadow-paper);
+      text-align: center;
+      cursor: pointer;
+      transform: rotate(-0.9deg);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+      font-family: inherit;
+    }
+
+    /* Little folder tab at top-left */
+    .ss-folder-card::before {
+      content: "archive";
+      position: absolute;
+      top: -22px;
+      left: 18px;
+      padding: 0.15rem 0.9rem 0.1rem;
+      background: var(--lavender);
+      border: 1.5px dashed rgba(63, 58, 56, 0.24);
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+      font-family: var(--font-hand);
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+    }
+
+    .ss-folder-card:hover {
+      transform: rotate(0deg) translateY(-3px);
+      box-shadow: var(--shadow-lift);
+      background: var(--lavender);
+    }
+
+    .ss-folder-title {
+      font-family: var(--font-hand);
+      font-size: 2.05rem;
+      font-weight: 700;
+      margin: 0 0 0.35rem;
+      color: var(--ink);
+    }
+
+    .ss-folder-sub {
+      font-family: var(--font-hand);
+      font-size: 1.25rem;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    /* Full-screen Gallery Overlay */
+    .ss-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      background: rgba(250, 246, 240, 0.97);
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .ss-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .ss-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.75rem;
+      border-bottom: 1.5px dashed rgba(63, 58, 56, 0.18);
+      background: var(--paper-card);
+      flex-shrink: 0;
+    }
+
+    .ss-modal-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .ss-modal-title {
+      font-family: var(--font-hand);
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .ss-modal-count {
+      font-family: var(--font-hand);
+      font-size: 1.15rem;
+      color: var(--ink-soft);
+    }
+
+    .ss-modal-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(63, 58, 56, 0.28);
+      background: var(--blush-soft);
+      color: var(--ink);
+      font-family: var(--font-hand);
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .ss-modal-close:hover {
+      background: var(--blush);
+      transform: scale(1.06);
+    }
+
+    .ss-modal-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.75rem;
+    }
+
+    /* Responsive Masonry Grid */
+    .ss-grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      column-count: 4;
+      column-gap: 1.1rem;
+    }
+
+    .ss-item {
+      break-inside: avoid;
+      margin-bottom: 1.1rem;
+      background: var(--paper-card);
+      padding: 0.45rem;
+      border: 1px solid rgba(63, 58, 56, 0.12);
+      border-radius: 4px;
+      box-shadow: var(--shadow-paper);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ss-item:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lift);
+    }
+
+    .ss-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 2px;
+      background: var(--blush-soft);
+      min-height: 90px;
+    }
+
+    .ss-item.is-missing {
+      display: none;
+    }
+
+    /* Screenshot Lightbox with Prev / Next Arrows */
+    .ss-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 260;
+      background: rgba(63, 58, 56, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 4rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .ss-lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .ss-lightbox-stage {
+      position: relative;
+      max-width: 90vw;
+      max-height: 86vh;
+      background: var(--paper-card);
+      padding: 0.75rem 0.75rem 2.2rem;
+      border-radius: 4px;
+      box-shadow: var(--shadow-lift);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .ss-lightbox-stage img {
+      max-width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      display: block;
+      border-radius: 2px;
+    }
+
+    .ss-lightbox-index {
+      position: absolute;
+      bottom: 0.45rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-hand);
+      font-size: 1.2rem;
+      color: var(--ink-soft);
+    }
+
+    .ss-nav-btn {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(63, 58, 56, 0.22);
+      background: var(--paper-card);
+      color: var(--ink);
+      font-family: var(--font-hand);
+      font-size: 1.8rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: var(--shadow-paper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+      z-index: 265;
+    }
+
+    .ss-nav-btn:hover {
+      background: var(--blush);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .ss-nav-prev { left: 1.25rem; }
+    .ss-nav-next { right: 1.25rem; }
+
+    /* Cute Scattered Cat Stickers (20 slots, borderless, non-blocking) */
+    .cat-sticker {
+      position: absolute;
+      height: auto;
+      pointer-events: none;
+      user-select: none;
+      z-index: 5;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.08));
+    }
+
+    /* 1. Cover screen cats */
+    .cat-1 { width: 78px; top: -38px; left: -22px; transform: rotate(-8deg); }
+    .cat-2 { width: 72px; bottom: -26px; right: -18px; transform: rotate(7deg); }
+
+    /* 2. Sticky notes cats */
+    .cat-3 { width: 62px; top: -28px; right: -14px; transform: rotate(9deg); z-index: 6; }
+    .cat-4 { width: 66px; bottom: -24px; right: -16px; transform: rotate(-7deg); z-index: 6; }
+
+    /* 3. Essay outer-margin cats (desktop > 950px only) */
+    .essay-stage {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .cat-5 { width: 88px; top: 8%; left: -4px; transform: rotate(-6deg); }
+    .cat-6 { width: 82px; top: 22%; right: -4px; transform: rotate(8deg); }
+    .cat-7 { width: 92px; bottom: 24%; left: -6px; transform: rotate(5deg); }
+    .cat-8 { width: 84px; bottom: 6%; right: -4px; transform: rotate(-9deg); }
+
+    /* 4. Polaroid strip cats */
+    .cat-9 { width: 74px; top: -24px; left: -22px; transform: rotate(-7deg); }
+    .cat-10 { width: 64px; bottom: -22px; right: -16px; transform: rotate(8deg); }
+
+    /* 5. "My favourite ss" cats */
+    .cat-11 { width: 78px; top: -36px; right: -18px; transform: rotate(6deg); }
+    .cat-12 {
+      position: static;
+      display: inline-block;
+      vertical-align: middle;
+      width: 56px;
+      margin-left: 0.35rem;
+      transform: rotate(-6deg);
+    }
+
+    /* 6. "A Wish You Asked Me To Do" cat */
+    .cat-13 { width: 72px; bottom: -22px; left: -22px; transform: rotate(-9deg); }
+
+    /* 7. "Two Songs I Sang For You" cats */
+    .cat-14 { width: 76px; top: -38px; right: 18px; transform: rotate(7deg); }
+    .cat-15 { width: 60px; bottom: -20px; right: -14px; transform: rotate(-6deg); }
+
+    /* 8. "Things We Promised Each Other" (Reels) cats */
+    .cat-16 { width: 74px; top: -30px; left: -22px; transform: rotate(-8deg); z-index: 0; }
+    .cat-17 { width: 72px; bottom: -24px; right: -18px; transform: rotate(9deg); }
+
+    /* 9. Peace-Offering Coupons cat */
+    .cat-18 { width: 76px; top: -32px; left: -10px; transform: rotate(-7deg); }
+
+    /* 10. Postcard + WhatsApp button cats */
+    .cat-19 { width: 68px; top: -26px; left: 22px; transform: rotate(-5deg); }
+    .whatsapp-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .cat-20 {
+      position: static;
+      width: 64px;
+      transform: rotate(6deg);
+    }
+
+    @media (max-width: 960px) {
+      .ss-grid { column-count: 3; }
+    }
+
+    @media (max-width: 950px) {
+      .cat-margin { display: none; }
+    }
+
+    /* =========================================================================
+       4B. A WISH YOU ASKED ME TO DO (Single Centered Polaroid)
+       ========================================================================= */
+    .wish-polaroid-wrap {
+      display: flex;
+      justify-content: center;
+      padding-top: 0.5rem;
+    }
+
+    .wish-polaroid {
+      max-width: 340px;
+      width: 100%;
+      transform: rotate(-1.2deg);
+    }
+
+    .wish-polaroid .polaroid-caption {
+      font-size: 1.35rem;
+    }
+
+    /* =========================================================================
+       4C. THREE SONGS I SANG FOR YOU, IT'S ALSO A WISH RIGHT (3-column cassette/voice-note cards)
+       ========================================================================= */
+    .songs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .song-card {
+      position: relative;
+      border: 1.5px dashed rgba(63, 58, 56, 0.22);
+      border-radius: 6px;
+      padding: 1.75rem 1.25rem 1.35rem;
+      box-shadow: var(--shadow-paper);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .song-card:nth-child(1) {
+      background: var(--blush-soft);
+      transform: rotate(-0.9deg);
+    }
+
+    .song-card:nth-child(2) {
+      background: var(--sage-soft);
+      transform: rotate(0.9deg);
+    }
+
+    .song-card:nth-child(3) {
+      background: var(--lavender-soft);
+      transform: rotate(-0.7deg);
+    }
+
+    .song-card:hover {
+      transform: rotate(0deg) translateY(-2px);
+      box-shadow: var(--shadow-lift);
+    }
+
+    .song-card-title {
+      font-family: var(--font-hand);
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin: 0 0 0.25rem;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .song-card-note {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--ink-soft);
+      margin: 0 0 1.1rem;
+      line-height: 1.45;
+    }
+
+    .song-player-row {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    /* =========================================================================
+       4D. TWO POSSIBLE ENDINGS (2-column comparison cards)
+       ========================================================================= */
+    .endings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.85rem;
+      align-items: start;
+    }
+
+    .ending-card {
+      position: relative;
+      background: var(--paper-card);
+      border: 1.5px dashed rgba(63, 58, 56, 0.22);
+      border-radius: 5px;
+      padding: 1.65rem 1.4rem 1.5rem;
+      box-shadow: var(--shadow-paper);
+      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .ending-card--left {
+      background: var(--lavender-soft);
+      transform: rotate(-1.3deg);
+    }
+
+    .ending-card--right {
+      background: var(--sage-soft);
+      transform: rotate(1.3deg);
+    }
+
+    .ending-card:hover {
+      transform: rotate(0deg) translateY(-5px);
+      box-shadow: var(--shadow-lift);
+      z-index: 3;
+    }
+
+    .ending-label {
+      font-family: var(--font-hand);
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin: 0 0 1rem;
+      color: var(--ink);
+    }
+
+    .ending-frame {
+      background: #FFFDF9;
+      padding: 0.65rem 0.65rem 1.15rem;
+      border: 1px solid rgba(63, 58, 56, 0.1);
+      border-radius: 2px;
+      box-shadow: 0 4px 12px rgba(63, 58, 56, 0.06);
+      transform: rotate(-0.8deg);
+      cursor: pointer;
+    }
+
+    .ending-card--right .ending-frame {
+      transform: rotate(0.9deg);
+    }
+
+    .ending-caption {
+      font-family: var(--font-hand);
+      font-size: 1.3rem;
+      color: var(--ink);
+      margin: 0.8rem 0 0;
+      line-height: 1.3;
+    }
+
+    /* =========================================================================
+       5. "THE REELS WE HAVE SHARED BEFORE!" — Clickable Reels (2-col grid)
+       ========================================================================= */
+    .reels-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.65rem;
+    }
+
+    .reel-card {
+      position: relative;
+      background: var(--paper-card);
+      border: 1.5px dashed rgba(63, 58, 56, 0.22);
+      border-radius: 4px;
+      padding: 1.85rem 1.5rem 1.4rem;
+      box-shadow: var(--shadow-paper);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .reel-card:nth-of-type(4n + 1) { transform: rotate(-0.8deg); background: var(--blush-soft); }
+    .reel-card:nth-of-type(4n + 2) { transform: rotate(0.9deg); background: var(--sage-soft); }
+    .reel-card:nth-of-type(4n + 3) { transform: rotate(0.7deg); background: var(--lavender-soft); }
+    .reel-card:nth-of-type(4n + 4) { transform: rotate(-1deg); background: var(--paper-card); }
+
+    .reel-card:hover {
+      transform: rotate(0deg) translateY(-2px);
+      box-shadow: var(--shadow-lift);
+    }
+
+    /* Pastel pushpin dot */
+    .pushpin {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--paper-card);
+      box-shadow: 0 2px 5px rgba(63, 58, 56, 0.22);
+    }
+
+    .reel-card:nth-of-type(4n + 1) .pushpin { background: #E3A8AD; }
+    .reel-card:nth-of-type(4n + 2) .pushpin { background: #A7C4AE; }
+    .reel-card:nth-of-type(4n + 3) .pushpin { background: #B8ABD0; }
+    .reel-card:nth-of-type(4n + 4) .pushpin { background: #E3A8AD; }
+
+    .reel-badge {
+      display: inline-block;
+      font-family: var(--font-hand);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink-soft);
+      background: rgba(255, 253, 249, 0.78);
+      border: 1px dashed rgba(63, 58, 56, 0.22);
+      border-radius: 99px;
+      padding: 0.08rem 0.6rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .reel-card p {
+      font-family: var(--font-hand);
+      font-size: 1.45rem;
+      line-height: 1.35;
+      color: var(--ink);
+      margin: 0 0 1.2rem;
+    }
+
+    .reel-btn {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.45rem 1rem;
+      background: var(--paper-card);
+      border: 1.5px solid rgba(63, 58, 56, 0.22);
+      border-radius: 99px;
+      color: var(--ink);
+      font-family: var(--font-hand);
+      font-size: 1.2rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .reel-btn:hover {
+      background: var(--blush);
+      transform: translateY(-1px);
+    }
+
+    /* =========================================================================
+       6. PEACE-OFFERING COUPONS (3-column horizontal row)
+       ========================================================================= */
+    .coupons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .coupon {
+      position: relative;
+      background: var(--paper-card);
+      border: 2px dashed rgba(63, 58, 56, 0.28);
+      border-radius: 8px;
+      padding: 1.6rem 1.35rem 1.45rem;
+      box-shadow: var(--shadow-paper);
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 175px;
+      transition: transform 0.2s ease, background-color 0.25s ease;
+      font-family: inherit;
+    }
+
+    .coupon:nth-child(1) { transform: rotate(-1deg); background: var(--blush-soft); }
+    .coupon:nth-child(2) { transform: rotate(0.8deg); background: var(--sage-soft); }
+    .coupon:nth-child(3) { transform: rotate(-0.7deg); background: var(--lavender-soft); }
+
+    .coupon:hover {
+      transform: rotate(0deg) translateY(-2px);
+    }
+
+    /* Ticket stub side notches */
+    .coupon::before,
+    .coupon::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      background: var(--paper);
+      border-radius: 50%;
+      transform: translateY(-50%);
+      border: 1.5px dashed rgba(63, 58, 56, 0.22);
+    }
+
+    .coupon::before { left: -9px; }
+    .coupon::after { right: -9px; }
+
+    .coupon-tag {
+      font-family: var(--font-hand);
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 0.5rem;
+    }
+
+    .coupon-text {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--ink);
+      margin: 0 0 1rem;
+    }
+
+    .coupon-status {
+      font-family: var(--font-hand);
+      font-size: 1.15rem;
+      color: var(--ink-soft);
+    }
+
+    .coupon-stamp {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-12deg) scale(1.6);
+      padding: 0.25rem 0.9rem;
+      border: 2.5px solid #6E8F76;
+      border-radius: 6px;
+      background: rgba(214, 228, 217, 0.92);
+      color: #36523D;
+      font-family: var(--font-hand);
+      font-size: 1.45rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .coupon.is-claimed .coupon-stamp {
+      opacity: 1;
+      transform: translate(-50%, -50%) rotate(-10deg) scale(1);
+    }
+
+    .coupon.is-claimed .coupon-status {
+      opacity: 0;
+    }
+
+    /* =========================================================================
+       7. CLOSING — DIRECT WHATSAPP REPLY BOX
+       ========================================================================= */
+    .postcard {
+      position: relative;
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--paper-card);
+      border: 1.5px dashed rgba(63, 58, 56, 0.24);
+      border-radius: 6px;
+      padding: 2.4rem 2.2rem 2.2rem;
+      box-shadow: var(--shadow-paper);
+    }
+
+    .postcard-stamp {
+      position: absolute;
+      top: 1.4rem;
+      right: 1.6rem;
+      width: 58px;
+      height: 68px;
+      border: 2px dotted rgba(63, 58, 56, 0.28);
+      background: var(--blush-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-hand);
+      font-size: 0.95rem;
+      text-align: center;
+      line-height: 1.1;
+      color: var(--ink-soft);
+      transform: rotate(4deg);
+    }
+
+    .postcard h2 {
+      font-family: var(--font-hand);
+      font-size: 2.15rem;
+      margin: 0 0 0.4rem;
+      color: var(--ink);
+      padding-right: 4.5rem;
+    }
+
+    .postcard-sub {
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+      margin: 0 0 1.5rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .reply-pill {
+      padding: 0.5rem 1.1rem;
+      border-radius: 99px;
+      border: 1.5px dashed rgba(63, 58, 56, 0.28);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-hand);
+      font-size: 1.25rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-style 0.2s ease, transform 0.15s ease;
+    }
+
+    .reply-pill:hover {
+      background: var(--lavender-soft);
+      transform: translateY(-1px);
+    }
+
+    .reply-pill.is-selected {
+      background: var(--sage);
+      border-style: solid;
+      border-color: rgba(63, 58, 56, 0.42);
+      font-weight: 600;
+    }
+
+    .reply-textarea {
+      width: 100%;
+      min-height: 105px;
+      padding: 0.9rem 1.1rem;
+      border: 1.5px dashed rgba(63, 58, 56, 0.25);
+      border-radius: 4px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-hand);
+      font-size: 1.35rem;
+      line-height: 1.45;
+      resize: vertical;
+      margin-bottom: 1.25rem;
+    }
+
+    .reply-textarea:focus {
+      outline: none;
+      border-style: solid;
+      border-color: rgba(63, 58, 56, 0.45);
+      background: #FFFDF9;
+    }
+
+    .postcard-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .coupon-summary-hint {
+      font-family: var(--font-hand);
+      font-size: 1.15rem;
+      color: var(--ink-soft);
+    }
+
+    .whatsapp-btn {
+      padding: 0.7rem 1.6rem;
+      border-radius: 99px;
+      border: 1.5px solid rgba(63, 58, 56, 0.3);
+      background: var(--sage);
+      color: var(--ink);
+      font-family: var(--font-hand);
+      font-size: 1.4rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-paper);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .whatsapp-btn:hover {
+      background: #C6DACB;
+      transform: translateY(-1px);
+    }
+
+    /* =========================================================================
+       RESPONSIVE (Mobile & Tablet)
+       ========================================================================= */
+    @media (max-width: 768px) {
+      .cover-screen {
+        min-height: 100dvh;
+        padding: calc(1.25rem + env(safe-area-inset-top)) calc(1rem + env(safe-area-inset-right)) calc(1.25rem + env(safe-area-inset-bottom)) calc(1rem + env(safe-area-inset-left));
+      }
+      .cover-note {
+        padding: 1.95rem 1.35rem 1.7rem;
+        margin-bottom: 1.75rem;
+      }
+      .cover-note p {
+        font-size: clamp(1.35rem, 5.2vw, 1.68rem);
+      }
+      .seal-btn {
+        width: 106px;
+        height: 106px;
+        font-size: 1.25rem;
+      }
+      .scrapbook {
+        padding: calc(2.25rem + env(safe-area-inset-top)) calc(1rem + env(safe-area-inset-right)) calc(3.5rem + env(safe-area-inset-bottom)) calc(1rem + env(safe-area-inset-left));
+      }
+      .section {
+        margin-bottom: 3.25rem;
+      }
+      .sticky-grid {
+        grid-template-columns: 1fr;
+        gap: 1.35rem;
+      }
+      .sticky-card,
+      .sticky-inner {
+        min-height: 185px;
+      }
+      .sticky-face {
+        padding: 1.5rem 1.15rem 1.2rem;
+      }
+      .polaroid-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .polaroid-string {
+        display: none;
+      }
+      .coupons-grid {
+        grid-template-columns: 1fr;
+        padding: 0 0.35rem;
+      }
+      .coupon {
+        min-height: 155px;
+      }
+      .songs-grid,
+      .endings-grid,
+      .reels-grid {
+        grid-template-columns: 1fr;
+      }
+      .reel-btn {
+        width: 100%;
+        justify-content: center;
+        min-height: 44px;
+      }
+      .voice-seek::before {
+        content: "";
+        position: absolute;
+        inset: -12px 0;
+      }
+      .essay-sheet {
+        padding: 0 1.25rem 2.2rem 1.35rem;
+        background-image:
+          repeating-linear-gradient(
+            to bottom,
+            transparent 0px,
+            transparent 31px,
+            rgba(63, 58, 56, 0.06) 31px,
+            rgba(63, 58, 56, 0.06) 32px
+          );
+      }
+      .essay-progress-track {
+        margin: 0 -1.25rem 1.65rem -1.35rem;
+      }
+      .ss-modal-header {
+        padding: calc(0.85rem + env(safe-area-inset-top)) calc(1rem + env(safe-area-inset-right)) 0.85rem calc(1rem + env(safe-area-inset-left));
+      }
+      .ss-modal-close {
+        width: 44px;
+        height: 44px;
+      }
+      .ss-modal-body {
+        padding: 1rem calc(0.85rem + env(safe-area-inset-right)) calc(1.5rem + env(safe-area-inset-bottom)) calc(0.85rem + env(safe-area-inset-left));
+      }
+      .ss-grid {
+        column-count: 2;
+        column-gap: 0.75rem;
+      }
+      .ss-lightbox {
+        padding: calc(1rem + env(safe-area-inset-top)) 1rem calc(4.75rem + env(safe-area-inset-bottom));
+      }
+      .ss-lightbox-stage {
+        max-width: 96vw;
+        max-height: 76vh;
+      }
+      .ss-nav-btn {
+        top: auto;
+        bottom: calc(1rem + env(safe-area-inset-bottom));
+        transform: none;
+        width: 48px;
+        height: 48px;
+      }
+      .ss-nav-btn:hover {
+        transform: scale(1.04);
+      }
+      .ss-nav-prev { left: 1.25rem; }
+      .ss-nav-next { right: 1.25rem; }
+      .lightbox {
+        padding: 1rem calc(1rem + env(safe-area-inset-right)) calc(1rem + env(safe-area-inset-bottom)) calc(1rem + env(safe-area-inset-left));
+      }
+      .postcard {
+        padding: 1.75rem 1.2rem;
+      }
+      .postcard-stamp {
+        display: none;
+      }
+      .postcard h2 {
+        padding-right: 0;
+      }
+      .reply-pill {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .whatsapp-wrap {
+        width: 100%;
+      }
+      .whatsapp-btn {
+        flex: 1;
+        min-height: 48px;
+      }
+      .cat-sticker { max-width: 56px; }
+      .cat-1 { top: -28px; left: -6px; }
+      .cat-2 { bottom: -18px; right: -6px; }
+      .cat-3 { top: -22px; right: -4px; }
+      .cat-4 { bottom: -18px; right: -4px; }
+      .cat-9 { top: -18px; left: -6px; }
+      .cat-10 { bottom: -16px; right: -4px; }
+      .cat-11 { top: -26px; right: -4px; }
+      .cat-13 { bottom: -16px; left: -6px; }
+      .cat-14 { top: -28px; right: 10px; }
+      .cat-15 { bottom: -14px; right: -4px; }
+      .cat-16 { top: -22px; left: -4px; }
+      .cat-17 { bottom: -16px; right: -4px; }
+      .cat-18 { top: -24px; left: 4px; }
+      .cat-19 { top: -20px; left: 10px; }
+      .cat-20 { width: 48px; }
+    }
+
+    @media (max-width: 480px) {
+      .polaroid-grid {
+        grid-template-columns: 1fr;
+      }
+      .essay-body {
+        font-size: 0.98rem;
+        line-height: 1.78;
+      }
+      .pull-quote-block {
+        padding: 0.75rem 1rem;
+        font-size: 1.08rem;
+      }
+      .voice-note-box {
+        padding: 0.85rem 0.95rem;
+        gap: 0.75rem;
+      }
+      .ss-folder-card {
+        padding: 1.85rem 1.25rem 1.5rem;
+      }
+      .pill-row {
+        gap: 0.55rem;
+      }
+      .reply-pill {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body class="locked">
+  <!--
+    =========================================================================
+    CUTE CAT STICKERS FOLDER ("cats/") — 20 SLOTS
+    Drop your cat PNGs into a "cats/" folder next to index.html:
+      1.  cats/cat1.png   -> Cover note (top-left)
+      2.  cats/cat2.png   -> Cover note (bottom-right)
+      3.  cats/cat3.png   -> Sticky Note 1 (top-right edge)
+      4.  cats/cat4.png   -> Sticky Note 3 (bottom-right corner)
+      5.  cats/cat5.png   -> Essay outer margin (upper-left, >950px)
+      6.  cats/cat6.png   -> Essay outer margin (upper-right, >950px)
+      7.  cats/cat7.png   -> Essay outer margin (lower-left, >950px)
+      8.  cats/cat8.png   -> Essay outer margin (lower-right, >950px)
+      9.  cats/cat9.png   -> Polaroid clothesline (left end)
+      10. cats/cat10.png  -> Last Polaroid (bottom-right corner)
+      11. cats/cat11.png  -> "My favourite ss" card (top-right corner)
+      12. cats/cat12.png  -> "My favourite ss" card (beside title)
+      13. cats/cat13.png  -> "A wish you asked me to do" (bottom-left)
+      14. cats/cat14.png  -> "Two songs" Song 1 (top)
+      15. cats/cat15.png  -> "Two songs" Song 2 (bottom-right)
+      16. cats/cat16.png  -> Reels section (behind top-left note)
+      17. cats/cat17.png  -> Reels section (beside bottom-right note)
+      18. cats/cat18.png  -> Peace-offering coupons (next to ticket row)
+      19. cats/cat19.png  -> Postcard reply box (top-left corner)
+      20. cats/cat20.png  -> Beside "Send to Kamal on WhatsApp" button
+    =========================================================================
+  -->
+
+  <!-- Subtle drifting pastel bokeh / petal background -->
+  <canvas id="petalCanvas" aria-hidden="true"></canvas>
+
+  <!-- =======================================================================
+       1. COVER / LOCK SCREEN
+       ======================================================================= -->
+  <section id="coverScreen" class="cover-screen" aria-label="Cover note">
+    <div class="cover-note">
+      <div class="tape tape-top-center" aria-hidden="true"></div>
+      <img src="cats/cat1.png" alt="" class="cat-sticker cat-1" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+      <img src="cats/cat2.png" alt="" class="cat-sticker cat-2" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+      <p>
+        My chubbieee — before this year ends, I made something for you with my own hands!!
+        please pretend this is 11:50PM 2026 December 31 when you see this. cause, i didnt finished this on time 😭
+      </p>
+    </div>
+
+    <div class="cover-seal-wrap">
+      <button
+        id="holdSealBtn"
+        class="seal-btn"
+        type="button"
+        aria-label="Hold for 1.5 seconds to open"
+      >
+        <svg class="seal-ring" viewBox="0 0 130 130" aria-hidden="true">
+          <circle class="seal-ring-bg" cx="65" cy="65" r="60" />
+          <circle id="sealRingProgress" class="seal-ring-progress" cx="65" cy="65" r="60" />
+        </svg>
+        <span>Hold to open</span>
+      </button>
+      <p class="seal-hint">press &amp; hold for a moment</p>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       MAIN SCRAPBOOK PAGE
+       ======================================================================= -->
+  <main id="scrapbookMain" class="scrapbook">
+
+    <!-- 2. THREE STICKY NOTES -->
+    <section class="section" aria-labelledby="stickyHeading">
+      <header class="section-header">
+        <h2 id="stickyHeading" class="section-title">Before anything else</h2>
+        <p class="section-sub">click each note to turn it over</p>
+      </header>
+
+      <div class="sticky-grid">
+        <button class="sticky-card" type="button" data-color="blush" aria-expanded="false">
+          <div class="tape tape-top-center" aria-hidden="true"></div>
+          <img src="cats/cat3.png" alt="" class="cat-sticker cat-3" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+          <div class="sticky-inner">
+            <div class="sticky-face sticky-front">
+              <h3>What I finally understood</h3>
+              <span class="sticky-tap-hint">tap to read</span>
+            </div>
+            <div class="sticky-face sticky-back">
+              <p>
+                You were asking for space and boundaries, and my fear kept hearing
+                separation. That wasn't fair to you.
+              </p>
+              <span class="sticky-back-label">tap to flip back</span>
+            </div>
+          </div>
+        </button>
+
+        <button class="sticky-card" type="button" data-color="sage" aria-expanded="false">
+          <div class="tape tape-top-center" aria-hidden="true"></div>
+          <div class="sticky-inner">
+            <div class="sticky-face sticky-front">
+              <h3>Where I messed up</h3>
+              <span class="sticky-tap-hint">tap to read</span>
+            </div>
+            <div class="sticky-face sticky-back">
+              <p>
+                Even when I meant well, I reacted out of anxiety instead of trusting
+                you and i should have listened to that reassurance voice note and drilled it into my mind properly on that night.
+              </p>
+              <span class="sticky-back-label">tap to flip back</span>
+            </div>
+          </div>
+        </button>
+
+        <button class="sticky-card" type="button" data-color="lavender" aria-expanded="false">
+          <div class="tape tape-top-center" aria-hidden="true"></div>
+          <img src="cats/cat4.png" alt="" class="cat-sticker cat-4" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+          <div class="sticky-inner">
+            <div class="sticky-face sticky-front">
+              <h3>Why I made this</h3>
+              <span class="sticky-tap-hint">tap to read</span>
+            </div>
+            <div class="sticky-face sticky-back">
+              <p>
+                Not to force things back to how they were, and not to start another
+                fight before the new year—just to show you I actually heard you.
+              </p>
+              <span class="sticky-back-label">tap to flip back</span>
+            </div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. THE BIG ESSAY -->
+    <section class="section" aria-labelledby="essayHeading">
+      <header class="section-header">
+        <h2 id="essayHeading" class="section-title">Everything I needed to say</h2>
+        <p class="section-sub">take all the time you need</p>
+      </header>
+
+      <div class="essay-stage">
+        <img src="cats/cat5.png" alt="" class="cat-sticker cat-margin cat-5" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+        <img src="cats/cat6.png" alt="" class="cat-sticker cat-margin cat-6" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+        <img src="cats/cat7.png" alt="" class="cat-sticker cat-margin cat-7" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+        <img src="cats/cat8.png" alt="" class="cat-sticker cat-margin cat-8" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+        <article id="essaySheet" class="essay-sheet">
+        <!-- Reading progress bar along top edge of sheet -->
+        <div class="essay-progress-track" aria-hidden="true">
+          <div id="essayProgressFill" class="essay-progress-fill"></div>
+        </div>
+
+        <!--
+          VOICE NOTE PLAYER:
+          Place your audio file named "voice-note.mp3" in the exact same folder as this index.html.
+          No autoplay — it only plays when she clicks Play.
+        -->
+        <div class="voice-note-box" data-audio-player>
+          <div class="tape tape-top-right" aria-hidden="true"></div>
+          <button
+            class="voice-play-btn"
+            type="button"
+            aria-label="Play voice note"
+          >
+            ▶
+          </button>
+          <div class="voice-meta">
+            <p class="voice-title">A small voice note, if you want to hear my voice. you said my voice is hot and sexii right idk if its real</p>
+            <div class="voice-bar-row">
+              <div class="voice-seek" role="slider" aria-label="Audio progress" tabindex="0">
+                <div class="voice-seek-fill"></div>
+              </div>
+              <span class="voice-time">0:00 / 0:00</span>
+            </div>
+            <p class="voice-fallback">
+              (Add <code>voice-note.mp3</code> next to <code>index.html</code> to enable playback.)
+            </p>
+          </div>
+          <audio preload="metadata" src="voice-note.mp3"></audio>
+        </div>
+
+        <!-- ESSAY BODY -->
+        <div class="essay-body">
+          <p>My chubbika,</p>
+
+          <p>
+            Before this year ends, I really want you to read this once, properly. I’m not writing this to start another argument, defend myself, prove that I’m right or make you feel guilty. I’ve been thinking about everything you’ve told me, everything that happened between us, and both our perspectives. And I want to explain what’s been going on in my head, what I understand now about your side, and why I still don’t want to give up on our friendship.
+          </p>
+
+          <p>
+            First, I want you to know that I never took our friendship lightly. You know how important you are to me, and I know how much I mattered to you too. I haven’t forgotten the things you’ve told me, especially when you said that nobody had given you this much importance in your life. That meant a lot to me. I never wanted to be just another person who came into your life, shared some memories and eventually disappeared. I genuinely wanted to be someone who stayed.
+          </p>
+
+          <p>
+            I think one of the biggest problems was how differently we interpreted situations. From my perspective, I always wanted to maintain our closeness. I wanted to talk to you, share random things, listen to your stories, hear about your day, know what’s happening in your life and be part of those little moments. Whenever something felt different, I wanted to understand it immediately. Whenever you became distant, I wanted reassurance. Whenever we had an argument, I wanted to resolve it because leaving things unresolved made me anxious. And whenever you talked about ending the friendship, I kept asking for another chance because the thought of losing you genuinely hurt me. I wasn’t doing these things because I wanted to control you. In my head, I was trying to protect something that meant so much to me. I thought that if we talked enough, explained everything and understood each other, we could fix whatever was happening.
+          </p>
+
+          <p class="pull-quote-block">
+            <span class="pull-highlight pull-highlight--blush">But now I understand that I was looking at everything through my own fear.</span>
+          </p>
+
+          <p>
+            The real issue wasn’t even about a particular guy or your other friendships. It was when boundaries, space and different expectations started coming into our conversations. When you started expressing that you needed certain boundaries, my mind immediately interpreted them as signs that our closeness was disappearing. I started thinking that I was losing you, that things would never be the same again, that you wouldn’t want to talk to me like before and that eventually I would become someone you barely spoke to. I reacted to those fears instead of understanding what you were actually asking for.
+          </p>
+
+          <p>
+            You were asking for space, but I was hearing separation. You were expressing your discomfort, but I was hearing that you didn’t want me anymore. You were trying to tell me what you needed, but I kept trying to explain why I didn’t want things to change. I understand now how exhausting that must have felt.
+          </p>
+
+          <p>
+            From your perspective, I can understand why it seemed like everything had to happen according to me. I wanted to talk when something went wrong, but sometimes you didn’t want to talk immediately. I wanted explanations when something made me uncomfortable, but sometimes you just wanted your choices to be accepted without having to explain every detail. I wanted reassurance when you became distant, but you might have felt that even taking a little time for yourself would turn into another difficult conversation. I wanted another chance whenever you wanted to step away, but you probably felt that your decision wasn’t being heard.
+          </p>
+
+          <p>
+            I understand why you asked, <span class="pull-highlight pull-highlight--lavender">“Everything according to you…nothing according to me? How is it friendship?”</span>
+          </p>
+
+          <p>
+            I think I finally understand what you were trying to tell me. You weren’t asking for a friendship where only my feelings mattered. You wanted your feelings, preferences, decisions and boundaries to matter just as much. You wanted to be able to say no, disagree with me, have your own friendships, spend time with other people, keep certain things private and take space without feeling like you were doing something wrong. You wanted to be yourself without constantly worrying about how I might interpret your choices.
+          </p>
+
+          <p>
+            And I’m sorry that I made you feel otherwise.
+          </p>
+
+          <p>
+            About your other friends, I want to explain something too. When you told me that four of your friends had texted you, I casually asked what they had texted. I wasn’t asking because I wanted to invade your privacy or force you to show me conversations. And regarding Yogansh, I never asked you to show me your chats with him. I asked when you guys were planning to go out. I had my own thoughts and discomfort about the situation, and I apologised for the things I said afterwards. But I understand that, considering everything else happening between us, even questions I considered casual could have felt like scrutiny. I understand why you felt you were being questioned about your friendships, and I’m sorry for making you feel that you had to justify your choices to me. I should have trusted you and respected your privacy without making you feel uncomfortable.
+          </p>
+
+          <p>
+            I also want to apologise for not properly receiving the reassurance you gave me in that voice note. You were trying to reassure me that day, and I should have listened to it properly, understood what you were saying and trusted your words instead of allowing my insecurities to take over. I’m sorry for that, chubbie.
+          </p>
+
+          <p>
+            And about my own behaviour, I want to explain something without using it as an excuse. My thyroid situation was affecting me during that period. I was experiencing difficulties with my emotions, overthinking and handling situations calmly. Small things started feeling much bigger in my head. My mind kept interpreting uncertainty as the possibility of losing you. I genuinely thought I was about to lose you, even when a boundary or a little distance didn’t necessarily mean that. I now realise that I was reacting to what I feared might happen rather than what was actually happening. My health might have contributed to how I was feeling, but it doesn’t erase the impact of my actions. I was responsible for how I treated you, and I should have handled my emotions better. I’m sorry.
+          </p>
+
+          <p>
+            I don’t want you to think that I never understood your importance or that I never cared about your feelings. I did. I still do. But I understand that caring about someone and actually making them feel heard are two different things. I could have the best intentions in the world and still make mistakes in how I treated you. I should have listened more carefully instead of immediately trying to defend my intentions.
+          </p>
+
+          <p>
+            And I want to remind you of something about us.
+          </p>
+
+          <p>
+            If I never let you be yourself, if I never made you happy, if I never made you laugh, if I never made you comfortable being yourself with me, if I never stayed awake just to talk to you, if I never made you feel special, if I never cared about you, if I never listened to your issues and tantrums, if I never put up with your anger and sadness, if I never listened to your health issues, if I judged you for being yourself with me, if I made you suffer or feel suffocated whenever you were with me, or if I ever affected your mental health, I genuinely want you to tell me.
+          </p>
+
+          <p>
+            I remember all those little things. I remember how we could be stupid, silly and completely unfiltered with each other. I remember listening to your problems, your random stories, your frustrations, your happiness and everything in between. I remember wanting to make you feel special, staying awake to talk to you and being excited whenever we had something to share. I was happy doing those things because they were for you. I never considered caring about you an obligation.
+          </p>
+
+          <p>
+            You could show me your anger, frustration, sadness and every little tantrum. You didn’t have to pretend to be happy around me. I wanted you to feel comfortable enough to be yourself. I never wanted you to feel like you had to be a perfect friend for me. When I called you a beautiful burden I love to carry, I meant it with affection. I never saw you as someone whose existence was a burden. I meant that I was happy to be there for you, even during the difficult moments.
+          </p>
+
+          <p>
+            But I understand something now: you also needed the freedom to be yourself when that meant disagreeing with me, saying no, choosing something I didn’t prefer or wanting time away from me. I wanted you to be comfortable showing me every emotion, but I also needed to make sure that my reactions didn’t make it difficult for you to express those emotions. I understand that now.
+          </p>
+
+          <p>
+            And I don’t want you to think that all the happiness we shared has disappeared from my memory just because things became difficult. I don’t believe our friendship was only arguments, insecurities and misunderstandings. There was so much more to it. There was genuine affection, trust, comfort, laughter, silly conversations, late-night talks and countless little things that made us important to each other. I know I made you happy. I know we had something beautiful. And I also understand that I contributed to making it painful towards the end. <span class="pull-highlight pull-highlight--sage">Both things can be true.</span>
+          </p>
+
+          <p>
+            I’m not asking you to forget the painful moments just because I remind you of the beautiful ones. I’m asking you not to believe that the beautiful ones never mattered.
+          </p>
+
+          <p>
+            I want to change, chubbie. Not just say that I’ll change whenever things get difficult. I want to become someone who understands before reacting, someone who listens without immediately defending himself, someone who respects your privacy and boundaries, someone who doesn’t turn every uncomfortable feeling into a discussion and someone who doesn’t make you responsible for his insecurities. I want to be a better friend, a better person and a better version of myself. I want you to see that through my actions rather than having to believe another promise.
+          </p>
+
+          <p>
+            And please understand that I don’t want a friendship where you have to sacrifice your boundaries to make me happy. I don’t want you to feel obligated to text me, explain your whereabouts, share private conversations or give me constant reassurance. I want you to have your own life and choices. I want us to be able to disagree without being afraid that every disagreement will destroy our bond. I want us to communicate without making each other feel cornered.
+          </p>
+
+          <p>
+            I miss you. I miss talking to you so fucking much. I miss our random conversations, our stupid jokes, our silly arguments, our calls, our little updates and the excitement of having something to tell you. I’ll always be excited to talk to you, whether it’s something important, something completely random or the most brainless thing imaginable. I miss my stupid intelligent egg. I miss my chubblegum.
+          </p>
+
+          <p>
+            I would rather fix things with you a million times than give up on something that meant this much to me. Not because I want you to keep tolerating the same problems, but because I genuinely believe that things can be different when both people understand what went wrong and are willing to rebuild.
+          </p>
+
+          <p>
+            I remember promising you that I would never lose this friendship and that you would never lose me. I meant it. I wasn’t saying it just to make you smile or to sound affectionate. I genuinely wanted you in my life for a long, long time. I still do. I don’t want that promise to become something we remember sadly. I want to become someone who can actually live up to it.
+          </p>
+
+          <p>
+            I know how important I was to you, just as you know how important you are to me. And I don’t want to assume that your feelings have disappeared just because we’re struggling right now. I don’t know exactly what you’re feeling today, but I hope a part of you still remembers what we shared.
+          </p>
+
+          <p>
+            Please forgive me for the ways I hurt you, for the times I misunderstood you, for the times I let my insecurities speak louder than my trust in you and for the times I didn’t give your feelings the importance they deserved. I’m genuinely sorry.
+          </p>
+
+          <p>
+            And please, let’s not enter a new year carrying this fight between us. I don’t want us to pretend nothing happened, but I want us to stop hurting each other over what has already happened. Let’s acknowledge it, learn from it and give ourselves an opportunity to make things better.
+          </p>
+
+          <p>
+            I’m not asking you to immediately forget everything, return to our old routine or abandon the boundaries you’ve expressed. I’m asking you to consider giving our friendship another chance. A genuine chance. Let me show you that I can understand you better and that we can have a friendship where both of us feel heard, respected, comfortable and happy.
+          </p>
+
+          <p>
+            I don’t want to end our bond, chubbie. I still believe in us. I still want all those silly little moments, all those conversations and all that happiness back. And someday, I hope we can look back at this difficult phase and feel glad that we didn’t let it define everything we were to each other.
+          </p>
+
+          <p>
+            You’re important to me. You always have been. And I really, really want to make things better.
+          </p>
+
+          <p class="essay-signoff">
+            Happy New Year in advance, chubblegum.
+          </p>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <!-- 4. POLAROID STRIP — GOOD MEMORIES -->
+    <section class="section" aria-labelledby="polaroidHeading">
+      <header class="section-header">
+        <h2 id="polaroidHeading" class="section-title">Good memories</h2>
+        <p class="section-sub">click any photo to look closer</p>
+      </header>
+
+      <!--
+        POLAROID PHOTOS:
+        Place photo1.jpg, photo2.jpg, photo3.jpg, photo4.jpg in the same folder as index.html.
+        Edit the captions right below each image!
+      -->
+      <div class="polaroid-string-wrap">
+        <div class="polaroid-string" aria-hidden="true"></div>
+        <img src="cats/cat9.png" alt="" class="cat-sticker cat-9" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+        <div class="polaroid-grid">
+          <div class="polaroid" role="button" tabindex="0" data-src="photo1.jpg">
+            <div class="tape tape-top-center" aria-hidden="true"></div>
+            <div class="polaroid-photo-wrap">
+              <img src="photo1.jpg" alt="Memory 1" onerror="this.parentElement.classList.add('is-missing')" />
+              <div class="polaroid-placeholder">place photo1.jpg here</div>
+            </div>
+            <!-- EDIT PHOTO CAPTIONS HERE -->
+            <p class="polaroid-caption">This dayy lolll, on Sat, 26 Sep 1:39AM</p>
+          </div>
+
+          <div class="polaroid" role="button" tabindex="0" data-src="photo2.jpg">
+            <div class="tape tape-top-center" aria-hidden="true"></div>
+            <div class="polaroid-photo-wrap">
+              <img src="photo2.jpg" alt="Memory 2" onerror="this.parentElement.classList.add('is-missing')" />
+              <div class="polaroid-placeholder">place photo2.jpg here</div>
+            </div>
+            <!-- EDIT PHOTO CAPTIONS HERE -->
+            <p class="polaroid-caption">scrolling reels together, on screen sharing</p>
+          </div>
+
+          <div class="polaroid" role="button" tabindex="0" data-src="photo3.jpg">
+            <div class="tape tape-top-center" aria-hidden="true"></div>
+            <div class="polaroid-photo-wrap">
+              <img src="photo3.jpg" alt="Memory 3" onerror="this.parentElement.classList.add('is-missing')" />
+              <div class="polaroid-placeholder">place photo3.jpg here</div>
+            </div>
+            <!-- EDIT PHOTO CAPTIONS HERE -->
+            <p class="polaroid-caption">That day on call when i showed the first HTML project to respond to your messages, your reaction on call!! i would never forget that</p>
+          </div>
+
+          <div class="polaroid" role="button" tabindex="0" data-src="photo4.jpg">
+            <div class="tape tape-top-center" aria-hidden="true"></div>
+            <img src="cats/cat10.png" alt="" class="cat-sticker cat-10" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+            <div class="polaroid-photo-wrap">
+              <img src="photo4.jpg" alt="Memory 4" onerror="this.parentElement.classList.add('is-missing')" />
+              <div class="polaroid-placeholder">place photo4.jpg here</div>
+            </div>
+            <!-- EDIT PHOTO CAPTIONS HERE -->
+            <p class="polaroid-caption">On Dec 3, you worried about me AWWWWWWWW, im so sowwyyy</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4B. A WISH YOU ASKED ME TO DO -->
+    <section class="section" aria-labelledby="wishHeading">
+      <header class="section-header">
+        <h2 id="wishHeading" class="section-title">A wish you asked me to do</h2>
+        <p class="section-sub">click to look a little closer</p>
+      </header>
+
+      <!--
+        WISH PHOTO:
+        Place "wish-photo.jpg" in the same folder as index.html (or swap the src filename below).
+      -->
+      <div class="wish-polaroid-wrap">
+        <div class="polaroid wish-polaroid" role="button" tabindex="0" data-src="wish-photo.jpg">
+          <div class="tape tape-top-center" aria-hidden="true"></div>
+          <img src="cats/cat13.png" alt="" class="cat-sticker cat-13" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+          <div class="polaroid-photo-wrap">
+            <img src="wish-photo.jpg" alt="A wish you asked me to do" onerror="this.parentElement.classList.add('is-missing')" />
+            <div class="polaroid-placeholder">place wish-photo.jpg here</div>
+          </div>
+          <!-- EDIT WISH CAPTION HERE -->
+          <p class="polaroid-caption">You asked for this before, i tried to make one but i dont have long hair now and i looked so silly doing it, wanna see that one? lmk. But i did a edit with the previous picture</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4C. THREE SONGS I SANG FOR YOU, IT'S ALSO A WISH RIGHT -->
+    <section class="section" aria-labelledby="songsHeading">
+      <header class="section-header">
+        <h2 id="songsHeading" class="section-title">Three songs I sang for you, It's also a wish right</h2>
+        <p class="section-sub">press play whenever you feel like listening</p>
+      </header>
+
+      <!--
+        SONG FILES:
+        Place "song1.mp3", "song2.mp3", and "song3.mp3" in the same folder as index.html.
+        Update the titles and notes below!
+      -->
+      <div class="songs-grid">
+        <div class="song-card" data-audio-player>
+          <div class="tape tape-top-left" aria-hidden="true"></div>
+          <img src="cats/cat14.png" alt="" class="cat-sticker cat-14" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+          <div>
+            <h3 class="song-card-title">Song 1 — [Snow-man]</h3>
+            <p class="song-card-note">Recorded this quietly in my room, with imperfections and all.</p>
+          </div>
+          <div class="song-player-row">
+            <button class="voice-play-btn" type="button" aria-label="Play Song 1">▶</button>
+            <div class="voice-meta">
+              <div class="voice-bar-row">
+                <div class="voice-seek" role="slider" aria-label="Song 1 progress" tabindex="0">
+                  <div class="voice-seek-fill"></div>
+                </div>
+                <span class="voice-time">0:00 / 0:00</span>
+              </div>
+              <p class="voice-fallback">
+                the songs will be delivered to your whatsapp sooner
+              </p>
+            </div>
+          </div>
+          <audio preload="metadata" src="song1.mp3"></audio>
+        </div>
+
+        <div class="song-card" data-audio-player>
+          <div class="tape tape-top-right" aria-hidden="true"></div>
+          <img src="cats/cat15.png" alt="" class="cat-sticker cat-15" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+          <div>
+            <h3 class="song-card-title">Song 2 — [Your eyes]</h3>
+            <p class="song-card-note">This is the only Hindi song i know, not entirely hindi butt whateverr this is easy for me to sing.</p>
+          </div>
+          <div class="song-player-row">
+            <button class="voice-play-btn" type="button" aria-label="Play Song 2">▶</button>
+            <div class="voice-meta">
+              <div class="voice-bar-row">
+                <div class="voice-seek" role="slider" aria-label="Song 2 progress" tabindex="0">
+                  <div class="voice-seek-fill"></div>
+                </div>
+                <span class="voice-time">0:00 / 0:00</span>
+              </div>
+              <p class="voice-fallback">
+                the songs will be delivered to your whatsapp sooner
+              </p>
+            </div>
+          </div>
+          <audio preload="metadata" src="song2.mp3"></audio>
+        </div>
+
+        <div class="song-card" data-audio-player>
+          <div class="tape tape-top-center" aria-hidden="true"></div>
+          <div>
+            <h3 class="song-card-title">Song 3 — [Blue]</h3>
+            <p class="song-card-note">One more song I sang for you — add your note here.</p>
+          </div>
+          <div class="song-player-row">
+            <button class="voice-play-btn" type="button" aria-label="Play Song 3">▶</button>
+            <div class="voice-meta">
+              <div class="voice-bar-row">
+                <div class="voice-seek" role="slider" aria-label="Song 3 progress" tabindex="0">
+                  <div class="voice-seek-fill"></div>
+                </div>
+                <span class="voice-time">0:00 / 0:00</span>
+              </div>
+              <p class="voice-fallback">
+                the songs will be delivered to your whatsapp sooner
+              </p>
+            </div>
+          </div>
+          <audio preload="metadata" src="song3.mp3"></audio>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4D. MY FAVOURITE SS — EXPANDABLE ARCHIVE FOR 100+ CHAT SCREENSHOTS -->
+    <section class="section" aria-labelledby="ssHeading">
+      <div class="ss-folder-wrap">
+        <button id="openSsArchiveBtn" class="ss-folder-card" type="button">
+          <div class="tape tape-top-center" aria-hidden="true"></div>
+          <img src="cats/cat11.png" alt="" class="cat-sticker cat-11" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+          <h2 id="ssHeading" class="ss-folder-title">
+            My favourite ss
+            <img src="cats/cat12.png" alt="" class="cat-sticker cat-12" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+          </h2>
+          <p class="ss-folder-sub">(yes, I kept a lot of them — click to open)</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4D. TWO POSSIBLE ENDINGS -->
+    <section class="section" aria-labelledby="endingsHeading">
+      <header class="section-header">
+        <h2 id="endingsHeading" class="section-title">How this year could end:</h2>
+        <p class="section-sub">no pressure either way, just two honest possibilities</p>
+      </header>
+
+      <!--
+        ENDING PHOTOS:
+        Place "if-no-talk.jpg" and "if-talk.jpg" in the same folder as index.html.
+      -->
+      <div class="endings-grid">
+        <div class="ending-card ending-card--left">
+          <div class="tape tape-top-center" aria-hidden="true"></div>
+          <h3 class="ending-label">If you don't talk to me</h3>
+          <div class="ending-frame polaroid" role="button" tabindex="0" data-src="if-no-talk.jpg">
+            <div class="polaroid-photo-wrap">
+              <img src="if-no-talk.jpg" alt="If you don't talk to me" onerror="this.parentElement.classList.add('is-missing')" />
+              <div class="polaroid-placeholder">place if-no-talk.jpg here</div>
+            </div>
+            <!-- EDIT CAPTION HERE -->
+            <p class="polaroid-caption ending-caption">me staring at my phone waiting for a text</p>
+          </div>
+        </div>
+
+        <div class="ending-card ending-card--right">
+          <div class="tape tape-top-center" aria-hidden="true"></div>
+          <h3 class="ending-label">If you talk to me</h3>
+          <div class="ending-frame polaroid" role="button" tabindex="0" data-src="if-talk.jpg">
+            <div class="polaroid-photo-wrap">
+              <img src="if-talk.jpg" alt="If you talk to me" onerror="this.parentElement.classList.add('is-missing')" />
+              <div class="polaroid-placeholder">place if-talk.jpg here</div>
+            </div>
+            <!-- EDIT CAPTION HERE -->
+            <p class="polaroid-caption ending-caption">instant smile, zero braincells left</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. THE REELS WE HAVE SHARED BEFORE! -->
+    <section class="section" aria-labelledby="reelsHeading">
+      <header class="section-header">
+        <h2 id="reelsHeading" class="section-title">the reels we have shared before!</h2>
+        <p class="section-sub">click to open them on instagram</p>
+      </header>
+
+      <div class="reels-grid" style="position: relative;">
+        <img src="cats/cat16.png" alt="" class="cat-sticker cat-16" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+        <img src="cats/cat17.png" alt="" class="cat-sticker cat-17" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+
+        <div class="reel-card">
+          <span class="pushpin" aria-hidden="true"></span>
+          <div>
+            <span class="reel-badge">01</span>
+            <p>if you wanna leave, ill come with you</p>
+          </div>
+          <a
+            class="reel-btn"
+            href="https://www.instagram.com/p/DWvH_pukSdo/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Watch reel ↗</a>
+        </div>
+
+        <div class="reel-card">
+          <span class="pushpin" aria-hidden="true"></span>
+          <div>
+            <span class="reel-badge">02</span>
+            <p>please dont get angwy at me, this is me</p>
+          </div>
+          <a
+            class="reel-btn"
+            href="https://www.instagram.com/reel/Da-iLJ9xS-1/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Watch reel ↗</a>
+        </div>
+
+        <div class="reel-card">
+          <span class="pushpin" aria-hidden="true"></span>
+          <div>
+            <span class="reel-badge">03</span>
+            <p>you sent me this reel before, and i can apologize like this on a video call!!</p>
+          </div>
+          <a
+            class="reel-btn"
+            href="https://www.instagram.com/reel/Dey9bjNOAXU/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Watch reel ↗</a>
+        </div>
+
+        <div class="reel-card">
+          <span class="pushpin" aria-hidden="true"></span>
+          <div>
+            <span class="reel-badge">04</span>
+            <p>im a cat, you know it rightt</p>
+          </div>
+          <a
+            class="reel-btn"
+            href="https://www.instagram.com/reel/C_trp8rtjX5/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Watch reel ↗</a>
+        </div>
+
+        <div class="reel-card">
+          <span class="pushpin" aria-hidden="true"></span>
+          <div>
+            <span class="reel-badge">05</span>
+            <p>the reason why you dont feel well, issss</p>
+          </div>
+          <a
+            class="reel-btn"
+            href="https://www.instagram.com/p/DZdxbQfR5LA/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Watch reel ↗</a>
+        </div>
+
+        <div class="reel-card">
+          <span class="pushpin" aria-hidden="true"></span>
+          <div>
+            <span class="reel-badge">06</span>
+            <p>please forgive me already naa, i mwiss you so muchh</p>
+          </div>
+          <a
+            class="reel-btn"
+            href="https://www.instagram.com/p/DRbY4srjolY/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Watch reel ↗</a>
+        </div>
+
+        <div class="reel-card">
+          <span class="pushpin" aria-hidden="true"></span>
+          <div>
+            <span class="reel-badge">07</span>
+            <p>this is how i feel when you dont talk with me, waiting for you to talk to me</p>
+          </div>
+          <a
+            class="reel-btn"
+            href="https://www.instagram.com/reel/Dg4HLC5I2tc/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Watch reel ↗</a>
+        </div>
+
+        <div class="reel-card">
+          <span class="pushpin" aria-hidden="true"></span>
+          <div>
+            <span class="reel-badge">08</span>
+            <p>when youre busyy</p>
+          </div>
+          <a
+            class="reel-btn"
+            href="https://www.instagram.com/reel/DZoiHf2MQ68/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Watch reel ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PEACE-OFFERING COUPONS -->
+    <section class="section" aria-labelledby="couponsHeading">
+      <header class="section-header">
+        <h2 id="couponsHeading" class="section-title">Peace-offering coupons</h2>
+        <p class="section-sub">click any stub to claim it (no expiry date)</p>
+      </header>
+
+      <div class="coupons-grid" style="position: relative;">
+        <img src="cats/cat18.png" alt="" class="cat-sticker cat-18" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+        <button
+          class="coupon"
+          type="button"
+          data-coupon="Food Treat (Unlimited): ICECREAM, chole bhature, panipuri, waffles, whateverr you wantt how much ever you wantt"
+          aria-pressed="false"
+        >
+          <span class="coupon-tag">Coupon #01</span>
+          <p class="coupon-text">
+            <strong>Food Treat (Unlimited)</strong><br />
+            ICECREAM, chole bhature, panipuri, waffles, whateverr you wantt how much ever you wantt
+          </p>
+          <span class="coupon-status">tap to claim</span>
+          <span class="coupon-stamp" aria-hidden="true">Claimed ✓</span>
+        </button>
+
+        <button
+          class="coupon"
+          type="button"
+          data-coupon="Live &quot;Soft Kitty&quot; Concert (Non-stop for Hours): Redeemable on a voice or video call whenever you're sick, sad, or just want to laugh at me."
+          aria-pressed="false"
+        >
+          <span class="coupon-tag">Coupon #02</span>
+          <p class="coupon-text">
+            <strong>Live &ldquo;Soft Kitty&rdquo; Concert (Non-stop for Hours)</strong><br />
+            Redeemable on a voice or video call whenever you're sick, sad, or just want to laugh at me.
+          </p>
+          <span class="coupon-status">tap to claim</span>
+          <span class="coupon-stamp" aria-hidden="true">Claimed ✓</span>
+        </button>
+
+        <button
+          class="coupon"
+          type="button"
+          data-coupon="Voice Call or Video Call (Zero Excuses): Good for venting, ranting, or sitting in silence until things feel okay again."
+          aria-pressed="false"
+        >
+          <span class="coupon-tag">Coupon #03</span>
+          <p class="coupon-text">
+            <strong>Voice Call or Video Call (Zero Excuses)</strong><br />
+            Good for venting, ranting, or sitting in silence until things feel okay again.
+          </p>
+          <span class="coupon-status">tap to claim</span>
+          <span class="coupon-stamp" aria-hidden="true">Claimed ✓</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 7. CLOSING — DIRECT WHATSAPP REPLY BOX -->
+    <section class="section" aria-labelledby="replyHeading">
+      <div class="postcard">
+        <div class="tape tape-top-left" aria-hidden="true"></div>
+        <img src="cats/cat19.png" alt="" class="cat-sticker cat-19" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+        <div class="postcard-stamp" aria-hidden="true">for<br />chubbie</div>
+
+        <h2 id="replyHeading">No rush to fix everything right now.</h2>
+        <p class="postcard-sub">
+          Whenever you're ready, pick whatever feels true right now or write a few words below.
+        </p>
+
+        <div class="pill-row" role="group" aria-label="Quick response options">
+          <button class="reply-pill" type="button" data-reply="I need a little time">
+            I need a little time
+          </button>
+          <button class="reply-pill" type="button" data-reply="I'm still mad, but okay">
+            I'm still mad, but okay
+          </button>
+          <button class="reply-pill" type="button" data-reply="Let's talk on a call">
+            Let's talk on a call
+          </button>
+        </div>
+
+        <textarea
+          id="replyNote"
+          class="reply-textarea"
+          placeholder="Write anything you want to say here (optional)..."
+          aria-label="Your personal note"
+        ></textarea>
+
+        <div class="postcard-footer">
+          <span id="couponSummaryHint" class="coupon-summary-hint"></span>
+          <div class="whatsapp-wrap">
+            <img src="cats/cat20.png" alt="" class="cat-sticker cat-20" loading="lazy" aria-hidden="true" onerror="this.style.display='none'" />
+            <button id="whatsappSendBtn" class="whatsapp-btn" type="button">
+              Send to Kamal on WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- POLAROID LIGHTBOX MODAL -->
+  <div id="polaroidLightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lightbox-card">
+      <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Close photo">✕</button>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- "MY FAVOURITE SS" GALLERY OVERLAY MODAL -->
+  <div id="ssModal" class="ss-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="ssModalTitle">
+    <div class="ss-modal-header">
+      <div class="ss-modal-title-wrap">
+        <h2 id="ssModalTitle" class="ss-modal-title">My favourite ss</h2>
+        <span id="ssModalCount" class="ss-modal-count"></span>
+      </div>
+      <button id="ssModalClose" class="ss-modal-close" type="button" aria-label="Close screenshots gallery">×</button>
+    </div>
+    <div class="ss-modal-body">
+      <div id="ssGrid" class="ss-grid"></div>
+    </div>
+  </div>
+
+  <!-- SCREENSHOT FULL-SIZE LIGHTBOX -->
+  <div id="ssLightbox" class="ss-lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button id="ssLbClose" class="lightbox-close" style="top: 1.25rem; right: 1.25rem; position: fixed; z-index: 270;" type="button" aria-label="Close screenshot">×</button>
+    <button id="ssLbPrev" class="ss-nav-btn ss-nav-prev" type="button" aria-label="Previous screenshot">‹</button>
+    <div class="ss-lightbox-stage">
+      <img id="ssLbImg" src="" alt="Chat screenshot" />
+      <span id="ssLbIndex" class="ss-lightbox-index"></span>
+    </div>
+    <button id="ssLbNext" class="ss-nav-btn ss-nav-next" type="button" aria-label="Next screenshot">›</button>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CUSTOMIZE YOUR WHATSAPP NUMBER HERE (include country code, no '+' or spaces)
+    // Example for India: "919876543210"
+    // =========================================================================
+    const WHATSAPP_NUMBER = "9849746247";
+
+    // =========================================================================
+    // CUSTOMIZE "MY FAVOURITE SS" SCREENSHOTS HERE
+    // Option A: Numbered files in a folder (e.g. screenshots/ss (1).jpg ... ss (200).jpg)
+    //           Automatically tries .jpg, .JPG, .png, .jpeg if an extension differs,
+    //           and hides any missing numbers cleanly.
+    // Option B: If you prefer a custom list of filenames, add them inside CUSTOM_SCREENSHOTS
+    //           (when CUSTOM_SCREENSHOTS is non-empty, it overrides TOTAL_SCREENSHOTS).
+    // =========================================================================
+    const TOTAL_SCREENSHOTS = 200;
+    const SCREENSHOT_FOLDER = "screenshots";
+    const SCREENSHOT_PREFIX = "ss (";
+    const SCREENSHOT_EXTENSIONS = [".jpg", ".JPG", ".png", ".jpeg", ".PNG", ".JPEG"];
+    const UPPERCASE_JPG_NUMBERS = new Set([49, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100]);
+    const CUSTOM_SCREENSHOTS = [
+      // Example: "screenshots/first-chat.jpg", "screenshots/funny.png"
+    ];
+
+    // -------------------------------------------------------------------------
+    // 1. COVER / HOLD-TO-OPEN LOCK SCREEN (1.5 seconds)
+    // -------------------------------------------------------------------------
+    (function initCoverLock() {
+      const cover = document.getElementById("coverScreen");
+      const scrapbook = document.getElementById("scrapbookMain");
+      const btn = document.getElementById("holdSealBtn");
+      const ring = document.getElementById("sealRingProgress");
+
+      const HOLD_DURATION = 1500;
+      const CIRCUMFERENCE = 2 * Math.PI * 60; // ~376.99
+      ring.style.strokeDasharray = String(CIRCUMFERENCE);
+      ring.style.strokeDashoffset = String(CIRCUMFERENCE);
+
+      let holding = false;
+      let startTime = 0;
+      let rafId = null;
+      let unlocked = false;
+
+      function unlock() {
+        if (unlocked) return;
+        unlocked = true;
+        cancelAnimationFrame(rafId);
+        ring.style.strokeDashoffset = "0";
+        cover.classList.add("is-unlocked");
+        document.body.classList.remove("locked");
+        scrapbook.classList.add("is-visible");
+      }
+
+      function tick(now) {
+        if (!holding || unlocked) return;
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / HOLD_DURATION, 1);
+        ring.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - progress));
+        if (progress >= 1) {
+          unlock();
+        } else {
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+
+      function startHold(e) {
+        if (unlocked) return;
+        if (e.type === "keydown" && e.key !== " " && e.key !== "Enter") return;
+        if (e.type === "keydown") e.preventDefault();
+        if (holding) return;
+        holding = true;
+        btn.classList.add("is-holding");
+        startTime = performance.now();
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function cancelHold() {
+        if (!holding || unlocked) return;
+        holding = false;
+        btn.classList.remove("is-holding");
+        cancelAnimationFrame(rafId);
+        ring.style.transition = "stroke-dashoffset 0.25s ease";
+        ring.style.strokeDashoffset = String(CIRCUMFERENCE);
+        setTimeout(() => {
+          if (!holding) ring.style.transition = "none";
+        }, 260);
+      }
+
+      btn.addEventListener("pointerdown", startHold);
+      window.addEventListener("pointerup", cancelHold);
+      window.addEventListener("pointercancel", cancelHold);
+      btn.addEventListener("pointerleave", cancelHold);
+      btn.addEventListener("keydown", startHold);
+      btn.addEventListener("keyup", cancelHold);
+      btn.addEventListener("contextmenu", (e) => e.preventDefault());
+    })();
+
+    // -------------------------------------------------------------------------
+    // 2. THREE STICKY NOTES (FLIP ON CLICK)
+    // -------------------------------------------------------------------------
+    document.querySelectorAll(".sticky-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const flipped = card.classList.toggle("is-flipped");
+        card.setAttribute("aria-expanded", String(flipped));
+      });
+    });
+
+    // -------------------------------------------------------------------------
+    // 3. ESSAY READING PROGRESS BAR & VOICE NOTE PLAYER
+    // -------------------------------------------------------------------------
+    (function initEssayAndAudio() {
+      const sheet = document.getElementById("essaySheet");
+      const progressFill = document.getElementById("essayProgressFill");
+
+      function updateReadingProgress() {
+        const rect = sheet.getBoundingClientRect();
+        const viewportH = window.innerHeight;
+        const totalScrollable = rect.height - viewportH * 0.45;
+        if (totalScrollable <= 0) {
+          progressFill.style.width = "100%";
+          return;
+        }
+        const scrolled = Math.max(0, -rect.top + viewportH * 0.25);
+        const pct = Math.min(100, Math.max(0, (scrolled / totalScrollable) * 100));
+        progressFill.style.width = pct.toFixed(1) + "%";
+      }
+
+      window.addEventListener("scroll", updateReadingProgress, { passive: true });
+      window.addEventListener("resize", updateReadingProgress);
+
+      // Reusable audio player initializer (ensures only one audio plays at a time)
+      const allAudioPlayers = [];
+
+      function fmtTime(sec) {
+        if (!isFinite(sec) || sec < 0) return "0:00";
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${s < 10 ? "0" : ""}${s}`;
+      }
+
+      function pauseOtherPlayers(currentAudio) {
+        allAudioPlayers.forEach(({ audio, playBtn }) => {
+          if (audio !== currentAudio && !audio.paused) {
+            audio.pause();
+            playBtn.textContent = "▶";
+          }
+        });
+      }
+
+      document.querySelectorAll("[data-audio-player]").forEach((container) => {
+        const audio = container.querySelector("audio");
+        const playBtn = container.querySelector(".voice-play-btn");
+        const seekBar = container.querySelector(".voice-seek");
+        const seekFill = container.querySelector(".voice-seek-fill");
+        const timeLabel = container.querySelector(".voice-time");
+        const fallback = container.querySelector(".voice-fallback");
+
+        allAudioPlayers.push({ audio, playBtn });
+
+        audio.addEventListener("loadedmetadata", () => {
+          timeLabel.textContent = `0:00 / ${fmtTime(audio.duration)}`;
+          fallback.classList.remove("is-visible");
+        });
+
+        audio.addEventListener("error", () => {
+          fallback.classList.add("is-visible");
+        });
+
+        audio.addEventListener("timeupdate", () => {
+          const dur = audio.duration || 0;
+          const pct = dur ? (audio.currentTime / dur) * 100 : 0;
+          seekFill.style.width = `${pct}%`;
+          timeLabel.textContent = `${fmtTime(audio.currentTime)} / ${fmtTime(dur)}`;
+        });
+
+        audio.addEventListener("ended", () => {
+          playBtn.textContent = "▶";
+        });
+
+        playBtn.addEventListener("click", () => {
+          if (audio.paused) {
+            pauseOtherPlayers(audio);
+            audio.play().then(() => {
+              playBtn.textContent = "❚❚";
+            }).catch(() => {
+              fallback.classList.add("is-visible");
+            });
+          } else {
+            audio.pause();
+            playBtn.textContent = "▶";
+          }
+        });
+
+        seekBar.addEventListener("click", (e) => {
+          if (!audio.duration) return;
+          const rect = seekBar.getBoundingClientRect();
+          const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+          audio.currentTime = ratio * audio.duration;
+        });
+      });
+    })();
+
+    // -------------------------------------------------------------------------
+    // 4. POLAROID LIGHTBOX
+    // -------------------------------------------------------------------------
+    (function initPolaroids() {
+      const lightbox = document.getElementById("polaroidLightbox");
+      const lbImg = document.getElementById("lightboxImg");
+      const lbCaption = document.getElementById("lightboxCaption");
+      const lbClose = document.getElementById("lightboxClose");
+
+      function openLightbox(card) {
+        const img = card.querySelector(".polaroid-photo-wrap img");
+        const cap = card.querySelector(".polaroid-caption");
+        lbImg.src = img ? img.getAttribute("src") : (card.dataset.src || "");
+        lbImg.alt = (img && img.alt) || "Memory";
+        lbCaption.textContent = cap ? cap.textContent : "";
+        lightbox.classList.add("is-open");
+        lightbox.setAttribute("aria-hidden", "false");
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("is-open");
+        lightbox.setAttribute("aria-hidden", "true");
+      }
+
+      document.querySelectorAll(".polaroid").forEach((card) => {
+        card.addEventListener("click", () => openLightbox(card));
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openLightbox(card);
+          }
+        });
+      });
+
+      lbClose.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lightbox.classList.contains("is-open")) {
+          closeLightbox();
+        }
+      });
+    })();
+
+    // -------------------------------------------------------------------------
+    // 6. PEACE-OFFERING COUPONS (PERSISTED IN LOCALSTORAGE)
+    // -------------------------------------------------------------------------
+    const STORAGE_KEY = "chubblegum_claimed_coupons_v1";
+    const claimedCoupons = new Set(
+      JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]")
+    );
+
+    function syncCouponUI() {
+      document.querySelectorAll(".coupon").forEach((btn) => {
+        const name = btn.dataset.coupon;
+        const isClaimed = claimedCoupons.has(name);
+        btn.classList.toggle("is-claimed", isClaimed);
+        btn.setAttribute("aria-pressed", String(isClaimed));
+      });
+      const hint = document.getElementById("couponSummaryHint");
+      hint.textContent =
+        claimedCoupons.size > 0
+          ? `${claimedCoupons.size} coupon${claimedCoupons.size > 1 ? "s" : ""} claimed`
+          : "";
+    }
+
+    document.querySelectorAll(".coupon").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const name = btn.dataset.coupon;
+        if (claimedCoupons.has(name)) {
+          claimedCoupons.delete(name);
+        } else {
+          claimedCoupons.add(name);
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...claimedCoupons]));
+        syncCouponUI();
+      });
+    });
+    syncCouponUI();
+
+    // -------------------------------------------------------------------------
+    // 7. CLOSING — DIRECT WHATSAPP REPLY BOX
+    // -------------------------------------------------------------------------
+    (function initWhatsAppReply() {
+      let selectedReply = "";
+      const pills = document.querySelectorAll(".reply-pill");
+      const noteInput = document.getElementById("replyNote");
+      const sendBtn = document.getElementById("whatsappSendBtn");
+
+      pills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const already = pill.classList.contains("is-selected");
+          pills.forEach((p) => p.classList.remove("is-selected"));
+          if (already) {
+            selectedReply = "";
+          } else {
+            pill.classList.add("is-selected");
+            selectedReply = pill.dataset.reply;
+          }
+        });
+      });
+
+      sendBtn.addEventListener("click", () => {
+        const parts = [];
+        if (selectedReply) {
+          parts.push(selectedReply);
+        }
+        const customText = noteInput.value.trim();
+        if (customText) {
+          parts.push(customText);
+        }
+        if (claimedCoupons.size > 0) {
+          const list = [...claimedCoupons].map((c) => `• ${c}`).join("\n");
+          parts.push(`Claimed coupons:\n${list}`);
+        }
+
+        const message =
+          parts.length > 0
+            ? parts.join("\n\n")
+            : "I read what you wrote.";
+
+        const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+    })();
+
+    // -------------------------------------------------------------------------
+    // 4A. "MY FAVOURITE SS" GALLERY + KEYBOARD LIGHTBOX
+    // -------------------------------------------------------------------------
+    (function initScreenshotsArchive() {
+      const openBtn = document.getElementById("openSsArchiveBtn");
+      const modal = document.getElementById("ssModal");
+      const closeBtn = document.getElementById("ssModalClose");
+      const grid = document.getElementById("ssGrid");
+      const countEl = document.getElementById("ssModalCount");
+
+      const lb = document.getElementById("ssLightbox");
+      const lbImg = document.getElementById("ssLbImg");
+      const lbIndex = document.getElementById("ssLbIndex");
+      const lbClose = document.getElementById("ssLbClose");
+      const lbPrev = document.getElementById("ssLbPrev");
+      const lbNext = document.getElementById("ssLbNext");
+
+      const sources = CUSTOM_SCREENSHOTS.length > 0
+        ? CUSTOM_SCREENSHOTS.map((src) => ({ primary: src, fallbacks: [] }))
+        : Array.from({ length: TOTAL_SCREENSHOTS }, (_, i) => {
+            const num = i + 1;
+            const preferredExt = UPPERCASE_JPG_NUMBERS.has(num) ? ".JPG" : ".jpg";
+            const base = `${SCREENSHOT_FOLDER}/${SCREENSHOT_PREFIX}${num})`;
+            const fallbacks = SCREENSHOT_EXTENSIONS
+              .filter((ext) => ext !== preferredExt)
+              .map((ext) => `${base}${ext}`);
+            return { primary: `${base}${preferredExt}`, fallbacks };
+          });
+
+      countEl.textContent = `(${sources.length} moments)`;
+
+      let built = false;
+      let activeIndices = []; // tracks screenshots that actually loaded
+      let currentPos = 0;
+
+      function buildGridOnce() {
+        if (built) return;
+        built = true;
+        const frag = document.createDocumentFragment();
+        sources.forEach((entry, idx) => {
+          const item = document.createElement("div");
+          item.className = "ss-item";
+          item.setAttribute("role", "button");
+          item.setAttribute("tabindex", "0");
+          item.dataset.idx = String(idx);
+
+          const img = document.createElement("img");
+          let fallbackStep = 0;
+          img.src = entry.primary;
+          img.alt = `Chat screenshot ${idx + 1}`;
+          img.loading = "lazy";
+          img.decoding = "async";
+          img.addEventListener("error", () => {
+            if (fallbackStep < entry.fallbacks.length) {
+              img.src = entry.fallbacks[fallbackStep++];
+            } else {
+              item.classList.add("is-missing");
+            }
+          });
+
+          item.appendChild(img);
+          item.addEventListener("click", () => openScreenshotLightbox(idx));
+          item.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openScreenshotLightbox(idx);
+            }
+          });
+          frag.appendChild(item);
+        });
+        grid.appendChild(frag);
+      }
+
+      function refreshAvailableIndices() {
+        activeIndices = [];
+        grid.querySelectorAll(".ss-item:not(.is-missing)").forEach((el) => {
+          activeIndices.push(Number(el.dataset.idx));
+        });
+        if (activeIndices.length === 0) {
+          activeIndices = sources.map((_, i) => i);
+        }
+      }
+
+      function showScreenshotAt(pos) {
+        if (activeIndices.length === 0) return;
+        currentPos = (pos + activeIndices.length) % activeIndices.length;
+        const srcIdx = activeIndices[currentPos];
+        const gridImg = grid.querySelector(`.ss-item[data-idx="${srcIdx}"] img`);
+        lbImg.src = (gridImg && (gridImg.currentSrc || gridImg.src)) || sources[srcIdx].primary;
+        lbImg.alt = `Chat screenshot ${srcIdx + 1}`;
+        lbIndex.textContent = `${currentPos + 1} / ${activeIndices.length}`;
+      }
+
+      function openScreenshotLightbox(srcIdx) {
+        refreshAvailableIndices();
+        const pos = activeIndices.indexOf(srcIdx);
+        showScreenshotAt(pos >= 0 ? pos : 0);
+        lb.classList.add("is-open");
+        lb.setAttribute("aria-hidden", "false");
+      }
+
+      function closeScreenshotLightbox() {
+        lb.classList.remove("is-open");
+        lb.setAttribute("aria-hidden", "true");
+      }
+
+      function openModal() {
+        buildGridOnce();
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        closeScreenshotLightbox();
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      openBtn.addEventListener("click", openModal);
+      closeBtn.addEventListener("click", closeModal);
+      lbClose.addEventListener("click", closeScreenshotLightbox);
+      lbPrev.addEventListener("click", () => showScreenshotAt(currentPos - 1));
+      lbNext.addEventListener("click", () => showScreenshotAt(currentPos + 1));
+
+      lb.addEventListener("click", (e) => {
+        if (e.target === lb) closeScreenshotLightbox();
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (lb.classList.contains("is-open")) {
+          if (e.key === "Escape") closeScreenshotLightbox();
+          else if (e.key === "ArrowLeft") showScreenshotAt(currentPos - 1);
+          else if (e.key === "ArrowRight") showScreenshotAt(currentPos + 1);
+        } else if (modal.classList.contains("is-open") && e.key === "Escape") {
+          closeModal();
+        }
+      });
+    })();
+
+    // -------------------------------------------------------------------------
+    // SUBTLE DRIFTING PASTEL BOKEH / PETAL PARTICLES
+    // -------------------------------------------------------------------------
+    (function initPetals() {
+      const canvas = document.getElementById("petalCanvas");
+      const ctx = canvas.getContext("2d");
+      const colors = [
+        "rgba(242, 215, 217, 0.36)",
+        "rgba(214, 228, 217, 0.36)",
+        "rgba(226, 220, 235, 0.36)"
+      ];
+
+      let width = 0;
+      let height = 0;
+      const particles = [];
+      const COUNT = 18;
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      for (let i = 0; i < COUNT; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 6 + Math.random() * 14,
+          vx: (Math.random() - 0.5) * 0.18,
+          vy: 0.12 + Math.random() * 0.22,
+          color: colors[i % colors.length],
+          wobble: Math.random() * Math.PI * 2
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of particles) {
+          p.wobble += 0.008;
+          p.x += p.vx + Math.sin(p.wobble) * 0.12;
+          p.y += p.vy;
+
+          if (p.y - p.r > height) {
+            p.y = -p.r;
+            p.x = Math.random() * width;
+          }
+          if (p.x < -p.r) p.x = width + p.r;
+          if (p.x > width + p.r) p.x = -p.r;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        draw();
+      }
+    })();
+  </script>
+</body>
+</html>
